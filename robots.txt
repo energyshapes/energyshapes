@@ -1,12 +1,117 @@
 
+# ==========================================
+# Energy Shapes - Search Engine & AI Crawler Access
+# https://www.energyshapes.com/
+# ==========================================
+
+# Allow all general search engines and AI crawlers
+User-agent: *
+Allow: /
+
+# ==========================================
+# Google Search, Gemini & AI
+# ==========================================
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Google-CloudVertexBot
+Allow: /
+
+User-agent: Google-GeminiNotebook
+Allow: /
+
+# Google Advertising
 User-agent: Mediapartners-Google
 Allow: /
 
 User-agent: AdsBot-Google
 Allow: /
 
-User-agent: *
+# ==========================================
+# OpenAI - ChatGPT
+# ==========================================
+
+User-agent: OAI-SearchBot
 Allow: /
-Allow: /guides/
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-AdsBot
+Allow: /
+
+# ==========================================
+# Anthropic - Claude
+# ==========================================
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# ==========================================
+# Microsoft - Bing & Copilot
+# ==========================================
+
+User-agent: Bingbot
+Allow: /
+
+# ==========================================
+# Perplexity AI
+# ==========================================
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# ==========================================
+# Apple Intelligence
+# ==========================================
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# ==========================================
+# Amazon AI & Search
+# ==========================================
+
+User-agent: Amazonbot
+Allow: /
+
+# ==========================================
+# Common Crawl & Other AI Crawlers
+# ==========================================
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+# ==========================================
+# Sitemap
+# ==========================================
 
 Sitemap: https://www.energyshapes.com/sitemap.xml
