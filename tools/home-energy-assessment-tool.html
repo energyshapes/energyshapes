@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f5ef">
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
   <meta name="description" content="Answer a few simple questions about your home to estimate heating needs, heat-pump electricity use and running costs. Optional advanced calculations and a home improvement checklist. Free and private.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://www.energyshapes.com/tools/home-energy-assessment-tool">
@@ -15,7 +17,7 @@
   <title>Home Energy & Heat Pump Assessment Tool | Home Energy Upgrade</title>
   <style>
     :root {
-      color-scheme: light;
+      color-scheme: light only !important;
       --page: #f5f5ef;
       --surface: #ffffff;
       --surface-soft: #eeefe7;
@@ -37,22 +39,26 @@
       --max: 1200px;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
-    body { margin: 0; background: var(--page); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.65; }
+    html, body { color-scheme: light only !important; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; background: var(--page); }
+    body { margin: 0; background: var(--page); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    img, svg { max-width: 100%; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid #d38b50; outline-offset: 3px; }
     a { color: var(--green); text-underline-offset: 3px; }
     a:hover { color: var(--green-deep); }
     button, input, select { font: inherit; }
     button { cursor: pointer; }
     .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
     .site-header { position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(216,224,215,.8); background: rgba(245,245,239,.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
-    .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; flex-shrink: 0; }
-    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; color: var(--green-bright); background: var(--green); border-radius: 14px; }
-    .brand-name { display: grid; line-height: 1.2; }
-    .brand-name strong { font-size: 15px; letter-spacing: -.02em; }
-    .brand-name span { margin-top: 4px; color: var(--muted); font-size: 11px; letter-spacing: .04em; }
-    .desktop-nav { display: flex; align-items: center; gap: 23px; }
-    .desktop-nav a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 650; }
+    .header-inner { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; flex: 0 0 auto; }
+    .brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 14px; color: #d9f0c2; background: var(--green); box-shadow: 0 7px 16px rgba(23, 75, 62, .18); }
+    .brand-name { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand-name strong { font-size: 1rem; letter-spacing: -.035em; font-weight: 830; }
+    .brand-name span { margin-top: 5px; color: var(--muted); font-size: .64rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .desktop-nav { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 24px); margin-left: auto; }
+    .desktop-nav a { color: #4f625a; text-decoration: none; font-size: .82rem; font-weight: 680; transition: color .18s ease; }
     .desktop-nav a:hover, .desktop-nav a[aria-current="page"] { color: var(--green); }
     .header-cta, .button-primary, .button-secondary, .button-quiet { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 18px; border-radius: 999px; font-size: 13px; font-weight: 750; text-decoration: none; border: 1px solid transparent; transition: transform .18s ease, background .18s ease, border-color .18s ease; }
     .header-cta, .button-primary { color: #fff; background: var(--green); }
@@ -60,7 +66,7 @@
     .button-secondary { color: var(--green); background: var(--surface); border-color: var(--line); }
     .button-secondary:hover, .button-quiet:hover { background: var(--green-pale); }
     .button-quiet { color: var(--green); background: transparent; border-color: var(--line); }
-    .menu-toggle { display: none; }
+    .menu-toggle { display: none; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 12px; color: var(--green); background: #fff; }
     .hero { padding: 66px 0 34px; }
     .hero-grid { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(280px,.85fr); align-items: center; gap: 52px; }
     .hero-kicker, .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font-size: 11px; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
@@ -229,12 +235,18 @@
       .check-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 760px) {
-      .container { width: min(var(--max), calc(100% - 32px)); }
-      .header-inner { min-height: 68px; }
-      .desktop-nav { position: absolute; top: 68px; left: 0; right: 0; display: none; padding: 14px 20px 18px; background: var(--page); border-bottom: 1px solid var(--line); }
-      .desktop-nav.open { display: grid; gap: 14px; }
+      .container { width: min(100% - 34px, var(--max)); }
+      .header-inner { min-height: 70px; gap: 12px; }
+      .desktop-nav {
+        position: fixed; top: 70px; left: 0; right: 0; display: flex; flex-direction: column; align-items: stretch;
+        gap: 0; padding: 12px 24px 24px; border-bottom: 1px solid var(--line); background: var(--page);
+        box-shadow: 0 18px 25px rgba(18,43,32,.08); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: .2s ease;
+      }
+      .desktop-nav.open { opacity: 1; visibility: visible; transform: translateY(0); }
+      .desktop-nav a { padding: 13px 4px; border-bottom: 1px solid var(--line); font-size: .94rem; }
+      .desktop-nav a:last-child { border-bottom: 0; }
       .header-cta { display: none; }
-      .menu-toggle { width: 42px; height: 42px; display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; color: var(--green); background: #fff; }
+      .menu-toggle { display: grid; }
       .hero { padding: 44px 0 27px; }
       .hero-grid { grid-template-columns: 1fr; }
       .hero-card { max-width: 560px; }
@@ -246,6 +258,9 @@
       .footer-top { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 520px) {
+      .brand-name strong { font-size: .92rem; }
+      .brand-name span { font-size: .58rem; }
+      .brand-mark { width: 39px; height: 39px; }
       .field-grid, .field-grid.three, .results-two, .formula-grid { grid-template-columns: 1fr; }
       .field.full { grid-column: auto; }
       .check-item { grid-template-columns: 1fr; gap: 6px; }
@@ -256,6 +271,10 @@
       .footer-brand { grid-column: 1 / -1; }
       .footer-bottom { align-items: flex-start; flex-direction: column; }
       .hero-notes { display: grid; gap: 8px; }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root, html, body { color-scheme: light only !important; background-color: var(--page) !important; color: var(--ink) !important; }
+      input, select, button { color-scheme: light only !important; }
     }
     @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
     @media print {
@@ -285,11 +304,33 @@
   </script>
 </head>
 <body>
+  <!-- EnergyShapes shared inline SVG icon set; embedded locally, no icon font or external library. -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 21v-7h6v7" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20.5 3.5C12 3 5.3 5.7 4 12.1c-.8 3.7 1.7 6.5 5.1 6.4 6.7-.2 10.8-7.2 11.4-15z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 21c3.5-5.2 7.4-8.5 12.5-11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.5 12 2.2 2.2 4.8-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-heat" viewBox="0 0 24 24"><path d="M12 2v8m0 4v8M5 5l5 5m4 4 5 5M2 12h8m4 0h8M5 19l5-5m4-4 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h12a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 1-2.5 2.5M4 16h8a2.5 2.5 0 1 1-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5zm-9 9 9 5 9-5M3 16l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 2.8S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.8 12 2.8z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 15.5a3 3 0 0 0 3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.8 7.2L21 11l-7.2 1.8L12 20l-1.8-7.2L3 11l7.2-1.8L12 2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-calculator" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 6h8v4H8zM8 14h2m4 0h2M8 18h2m4 0h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5v-17zM4 18.5A2.5 2.5 0 0 1 6.5 16H20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 6h8M8 9h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun-small" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  </svg>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/" aria-label="Home Energy Upgrade home">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M3 10.5 12 3l9 7.5V21H3V10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 21v-6h6v6M7.2 11.5c2.9-.2 5.1-1.6 6.1-4.2 2.1 2.5 1.4 5.4-1.1 6.5-1.9.8-3.9-.1-5-2.3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg>
         </span>
         <span class="brand-name"><strong>Home Energy Upgrade</strong><span>Smarter homes, made clearer</span></span>
       </a>
@@ -300,9 +341,9 @@
         <a href="/guides/heat-pump-vs-gas-furnace">Compare systems</a>
         <a href="/about">Our approach</a>
       </nav>
-      <a class="header-cta" href="#calculator">Start assessment <span aria-hidden="true">→</span></a>
+      <a class="header-cta" href="#calculator">Start assessment <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-nav" aria-expanded="false">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use id="menu-icon" href="#i-menu"/></svg>
       </button>
     </div>
   </header>
@@ -313,9 +354,9 @@
         <div class="hero-copy">
           <div class="hero-kicker"><span class="kicker-dot"></span> Free home energy planning tool</div>
           <h1>Understand your home. <em>Plan your next upgrade.</em></h1>
-          <p class="hero-lede">Answer a few simple questions to estimate how much heating your home needs, how much electricity a heat pump may use, and what running costs could look like. Get practical home-improvement suggestions too. Technical controls are optional.</p>
+          <p class="hero-lede">Estimate your home's heating demand, see how many kilowatts of electricity a heat pump may draw, calculate daily and annual kWh, compare running costs, and build a practical improvement checklist.</p>
           <div class="hero-actions">
-            <a class="button-primary" href="#calculator">Start your assessment <span aria-hidden="true">→</span></a>
+            <a class="button-primary" href="#calculator">Start your assessment <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="button-secondary" href="#methodology">See how it works</a>
           </div>
           <div class="hero-notes">
@@ -340,7 +381,7 @@
 
     <div class="container">
       <div class="privacy-strip" role="note">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 19 6v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>
         <span><strong>Private by design:</strong> calculations run in this HTML file in your browser. No account, server, API, external script, remote font or online calculator is required. Your entries are not uploaded or saved by this tool.</span>
       </div>
       <nav class="quick-nav" aria-label="Assessment sections">
@@ -545,7 +586,7 @@
                   <option value="propane-furnace">Propane / LPG furnace</option>
                   <option value="electric-resistance">Electric resistance heating</option>
                   <option value="existing-heat-pump">Existing heat pump</option>
-                  <option value="other">Other / not sure</option>
+                  <option value="other">Other / custom system</option>
                 </select>
               </div>
               <div class="field advanced-only">
@@ -820,7 +861,7 @@
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <a class="brand" href="/" aria-label="Home Energy Upgrade home"><span class="brand-mark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M3 10.5 12 3l9 7.5V21H3V10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 21v-6h6v6" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="brand-name"><strong>Home Energy Upgrade</strong><span>Smarter homes, made clearer</span></span></a>
+          <a class="brand" href="/" aria-label="Home Energy Upgrade home"><span class="brand-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg></span><span class="brand-name"><strong>Home Energy Upgrade</strong><span>Smarter homes, made clearer</span></span></a>
           <p>Practical guides and independent planning tools for homeowners researching heating, cooling, insulation and home energy improvements.</p>
         </div>
         <div class="footer-col"><h3>Explore</h3><a href="/#topics">Home upgrade topics</a><a href="/#guides">Cost guides</a><a href="/tools/home-energy-assessment-tool">Calculators</a></div>
@@ -1219,6 +1260,7 @@
         nav.classList.toggle('open', open);
         $('menu-toggle').setAttribute('aria-expanded', String(open));
         $('menu-toggle').setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        $('menu-icon').setAttribute('href', open ? '#i-close' : '#i-menu');
       });
       $('primary-nav').querySelectorAll('a').forEach(a => a.addEventListener('click', () => { $('primary-nav').classList.remove('open'); $('menu-toggle').setAttribute('aria-expanded','false'); }));
       document.querySelectorAll('#calculator input, #calculator select').forEach(el => {
