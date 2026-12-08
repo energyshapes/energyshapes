@@ -10,16 +10,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f5ef">
-  <meta name="description" content="Compare attic insulation materials, understand R-value, air sealing, ventilation and the project details that influence installed cost.">
+  <meta name="description" content="Compare attic insulation types, understand R-value and RSI, explore an interactive attic cutaway, and estimate material quantities from manufacturer coverage data.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://www.energyshapes.com/guides/attic-insulation-types-cost">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Home Energy Upgrade">
   <meta property="og:title" content="Attic Insulation Types and Cost Factors: A Homeowner Guide | Home Energy Upgrade">
-  <meta property="og:description" content="Compare attic insulation materials, understand R-value, air sealing, ventilation and the project details that influence installed cost.">
+  <meta property="og:description" content="Compare attic insulation types, understand R-value and RSI, explore an interactive attic cutaway, and estimate material quantities from manufacturer coverage data.">
   <meta property="og:url" content="https://www.energyshapes.com/guides/attic-insulation-types-cost">
   <meta property="article:published_time" content="2026-11-26">
-  <meta property="article:modified_time" content="2026-11-26">
+  <meta property="article:modified_time" content="2026-12-08">
   <title>Attic Insulation Types and Cost Factors: A Homeowner Guide | Home Energy Upgrade</title>
   <style>
     :root {
@@ -578,7 +578,7 @@
     }
 
     /* Guide-page additions */
-    .article-content p { text-align: justify; text-justify: inter-word; }
+    .article-content p { text-align: left; }
     .guide-meta { display:flex; flex-wrap:wrap; align-items:center; gap:9px 17px; margin: 0 0 22px; color:#849188; font-size:.74rem; font-weight:680; }
     .guide-meta span { display:inline-flex; align-items:center; gap:6px; }
     .guide-toc { margin: 19px 0 28px; padding: 19px 21px; border:1px solid var(--line); border-radius:16px; background:var(--surface-soft); }
@@ -604,8 +604,162 @@
     html[data-theme="dark"] .guide-toc, html[data-theme="dark"] .guide-table th { background:#1c3028; }
     html[data-theme="dark"] .check-panel { background:#20372b; border-color:#345341; }
     @media(max-width:520px){ .guide-toc ol { grid-template-columns:1fr; } }
+
+
+    /* Interactive attic learning tools — inline SVG and vanilla CSS only */
+    .guide-toc ol { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .attic-lab {
+      margin: 28px 0 34px; padding: clamp(18px, 3vw, 28px); border: 1px solid var(--line);
+      border-radius: 22px; background: linear-gradient(145deg, var(--surface) 0%, var(--surface-soft) 100%);
+      box-shadow: 0 10px 28px rgba(24,49,40,.045);
+    }
+    .attic-lab-head { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; margin-bottom:18px; }
+    .attic-lab-head h3 { margin:0 0 7px !important; font-size:1.18rem !important; }
+    .attic-lab-head p { max-width:590px; margin:0 !important; font-size:.82rem !important; }
+    .lab-label { display:inline-flex; align-items:center; gap:7px; padding:6px 10px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--green); font-size:.67rem; font-weight:800; white-space:nowrap; }
+    .lab-label::before { content:""; width:7px; height:7px; border-radius:50%; background:#81a96e; }
+    .lab-modebar { display:flex; flex-wrap:wrap; gap:7px; margin:18px 0 13px; }
+    .lab-modebar button, .hotspot-buttons button {
+      min-height:39px; padding:8px 13px; border:1px solid var(--line); border-radius:999px;
+      background:var(--surface); color:var(--muted); font-size:.74rem; font-weight:760; cursor:pointer;
+      transition:background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+    }
+    .lab-modebar button:hover, .hotspot-buttons button:hover { border-color:#9db99d; transform:translateY(-1px); }
+    .lab-modebar button[aria-pressed="true"], .hotspot-buttons button[aria-pressed="true"] { border-color:var(--green); background:var(--green); color:#fff; }
+    .lab-stage { overflow:hidden; border:1px solid rgba(72,103,78,.16); border-radius:17px; background:#eef3e9; }
+    .attic-cutaway { display:block; width:100%; height:auto; }
+    .attic-cutaway text { font-family:Inter,ui-sans-serif,system-ui,sans-serif; }
+    .attic-cutaway .svg-small { font-size:11px; font-weight:750; letter-spacing:.07em; }
+    .attic-cutaway .svg-label { font-size:13px; font-weight:760; }
+    .attic-cutaway .svg-muted { font-size:11px; font-weight:650; }
+    .attic-cutaway .lab-heat, .attic-cutaway .lab-air-leak, .attic-cutaway .lab-vent { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .attic-cutaway .lab-heat { stroke:#d77c45; stroke-width:5; stroke-dasharray:9 11; animation:attic-flow 2.1s linear infinite; }
+    .attic-cutaway .lab-air-leak { stroke:#bd7651; stroke-width:4; stroke-dasharray:5 9; animation:attic-flow 1.6s linear infinite; }
+    .attic-cutaway .lab-vent { stroke:#4e9aa0; stroke-width:4; stroke-dasharray:7 9; animation:attic-flow 2.5s linear infinite; }
+    .attic-cutaway .insulation-extra { opacity:0; transition:opacity .28s ease; }
+    .attic-lab[data-build-mode="topup"] .insulation-extra,
+    .attic-lab[data-build-mode="sealed"] .insulation-extra { opacity:1; }
+    .attic-lab[data-build-mode="topup"] .lab-heat { opacity:.42; }
+    .attic-lab[data-build-mode="sealed"] .lab-heat { opacity:.18; }
+    .attic-lab[data-build-mode="sealed"] .lab-air-leak { opacity:.035; }
+    .attic-lab[data-build-mode="topup"] .lab-air-leak { opacity:1; }
+    .lab-caption { display:flex; align-items:flex-start; gap:10px; margin:12px 0 0; padding:12px 14px; border-radius:12px; background:rgba(255,255,255,.72); color:#53685c; font-size:.78rem; line-height:1.6; }
+    .lab-caption strong { flex:0 0 auto; color:#174b3e; }
+    .lab-hotspots { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:start; gap:14px; margin-top:15px; }
+    .hotspot-buttons { display:flex; flex-wrap:wrap; gap:6px; }
+    .hotspot-buttons button { min-height:34px; padding:6px 10px; font-size:.68rem; }
+    .hotspot-description { min-height:52px; margin:0 !important; padding:10px 12px; border-left:3px solid var(--orange); border-radius:0 10px 10px 0; background:var(--surface); font-size:.76rem !important; line-height:1.65 !important; }
+    .lab-footnote { margin:12px 0 0 !important; color:var(--muted) !important; font-size:.69rem !important; }
+    @keyframes attic-flow { to { stroke-dashoffset:-40; } }
+
+    .boundary-grid, .material-insight-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:20px 0 25px; }
+    .boundary-card, .material-insight { padding:17px; border:1px solid var(--line); border-radius:15px; background:var(--surface); }
+    .boundary-card svg, .material-insight svg { width:32px; height:32px; margin-bottom:10px; color:var(--green); }
+    .boundary-card h3, .material-insight h3 { margin:0 0 6px !important; font-size:.88rem !important; }
+    .boundary-card p, .material-insight p { margin:0 !important; font-size:.76rem !important; line-height:1.65 !important; }
+    .attic-alert { display:flex; align-items:flex-start; gap:13px; margin:22px 0; padding:17px 18px; border:1px solid #e7c7ab; border-radius:15px; background:#fff4e9; }
+    .attic-alert svg { flex:0 0 22px; color:#a45e2e; }
+    .attic-alert strong { display:block; margin:0 0 4px; color:#6d4328; font-size:.84rem; }
+    .attic-alert p { margin:0 !important; color:#765c49 !important; font-size:.78rem !important; }
+
+    .decision-widget, .coverage-widget { margin:22px 0 28px; padding:clamp(18px,3vw,25px); border:1px solid var(--line); border-radius:18px; background:var(--surface-soft); }
+    .widget-heading { display:flex; align-items:flex-start; gap:12px; margin-bottom:16px; }
+    .widget-heading .widget-icon { display:grid; flex:0 0 42px; width:42px; height:42px; place-items:center; border-radius:13px; background:var(--green-pale); color:var(--green); }
+    .widget-heading .widget-icon svg { width:22px; height:22px; }
+    .widget-heading h3 { margin:0 0 4px !important; font-size:1rem !important; }
+    .widget-heading p { margin:0 !important; font-size:.76rem !important; }
+    .widget-field { display:grid; gap:7px; }
+    .widget-field label { color:var(--ink); font-size:.74rem; font-weight:780; }
+    .widget-field input, .widget-field select { width:100%; min-height:45px; padding:9px 12px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); outline:none; }
+    .widget-field input:focus, .widget-field select:focus { border-color:#83a989; box-shadow:0 0 0 3px rgba(103,145,99,.12); }
+    .decision-result { margin-top:15px; padding:16px; border:1px solid #d4e2d0; border-radius:13px; background:var(--surface); }
+    .decision-result strong { display:block; margin-bottom:5px; color:var(--green); font-size:.82rem; }
+    .decision-result p { margin:0 !important; font-size:.79rem !important; }
+    .decision-result .decision-caveat { margin-top:8px !important; color:var(--muted) !important; font-size:.71rem !important; }
+    .coverage-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+    .coverage-fields .full { grid-column:1/-1; }
+    .widget-hint { margin:6px 0 0 !important; color:var(--muted) !important; font-size:.68rem !important; }
+    .coverage-results { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
+    .coverage-result { min-height:87px; padding:14px; border-radius:12px; background:var(--surface); border:1px solid var(--line); }
+    .coverage-result span { display:block; color:var(--muted); font-size:.68rem; font-weight:720; }
+    .coverage-result strong { display:block; margin-top:5px; color:var(--green); font-size:1.55rem; line-height:1.15; letter-spacing:-.045em; overflow-wrap:anywhere; }
+    .coverage-result.secondary strong { color:#946b40; font-size:1.22rem; }
+    .coverage-status { min-height:2.6em; margin:12px 0 0 !important; color:var(--muted) !important; font-size:.72rem !important; }
+    .coverage-disclaimer { margin:8px 0 0 !important; color:var(--muted) !important; font-size:.68rem !important; }
+    .project-steps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; margin:20px 0 25px; padding:0; list-style:none; counter-reset:project; }
+    .project-steps li { position:relative; min-height:118px; padding:17px 16px 15px 57px; border:1px solid var(--line); border-radius:14px; background:var(--surface); counter-increment:project; }
+    .project-steps li::before { content:counter(project,decimal-leading-zero); position:absolute; left:16px; top:16px; display:grid; width:29px; height:29px; place-items:center; border-radius:9px; background:var(--green-pale); color:var(--green); font-size:.68rem; font-weight:850; }
+    .project-steps strong { display:block; margin-bottom:5px; color:var(--ink); font-size:.8rem; }
+    .project-steps span { display:block; color:var(--muted); font-size:.73rem; line-height:1.6; }
+    .quote-checklist { margin:20px 0 25px; padding:19px; border:1px solid var(--line); border-radius:16px; background:var(--surface-soft); }
+    .quote-checklist h3 { margin:0 0 10px !important; font-size:.97rem !important; }
+    .quote-checklist ul { margin:0 0 14px !important; }
+    .quote-copy-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:39px; padding:8px 13px; border:1px solid #b9cbb8; border-radius:999px; background:var(--surface); color:var(--green); font-size:.74rem; font-weight:780; cursor:pointer; }
+    .quote-copy-button:hover { border-color:var(--green); }
+    .quote-copy-status { display:inline-block; margin:0 0 0 9px !important; color:var(--muted) !important; font-size:.69rem !important; }
+    .attic-faq { margin:16px 0 27px; border-top:1px solid var(--line); }
+    .attic-faq details { padding:15px 0; border-bottom:1px solid var(--line); }
+    .attic-faq summary { position:relative; padding-right:28px; color:var(--ink); font-size:.86rem; font-weight:770; cursor:pointer; list-style:none; }
+    .attic-faq summary::-webkit-details-marker { display:none; }
+    .attic-faq summary::after { content:"+"; position:absolute; right:2px; top:-4px; color:var(--green); font-size:1.25rem; font-weight:500; }
+    .attic-faq details[open] summary::after { content:"−"; }
+    .attic-faq details p { margin:10px 0 0 !important; font-size:.81rem !important; }
+
+    html[data-theme="dark"] .attic-lab { background:var(--surface); }
+    html[data-theme="dark"] .lab-stage { border-color:#405548; }
+    html[data-theme="dark"] .lab-caption { background:#1d3028; color:#c0d0c4; }
+    html[data-theme="dark"] .lab-caption strong { color:#c7e7b4; }
+    html[data-theme="dark"] .attic-alert { background:#3b3025; border-color:#574431; }
+    html[data-theme="dark"] .attic-alert strong { color:#f0c59e; }
+    html[data-theme="dark"] .attic-alert p { color:#d4c2a9 !important; }
+    html[data-theme="dark"] .decision-result { border-color:#345341; }
+    html[data-theme="dark"] .project-steps li, html[data-theme="dark"] .quote-checklist { background:var(--surface); }
+    html[data-theme="dark"] .coverage-result { background:#1d3028; border-color:#385143; }
+    @media(max-width:760px) {
+      .attic-lab-head { display:block; }
+      .lab-label { margin-top:12px; }
+      .lab-hotspots { grid-template-columns:1fr; gap:8px; }
+      .boundary-grid, .material-insight-grid { grid-template-columns:1fr; }
+    }
+    @media(max-width:520px) {
+      .guide-toc ol { grid-template-columns:1fr; }
+      .coverage-fields, .coverage-results, .project-steps { grid-template-columns:1fr; }
+      .coverage-fields .full { grid-column:auto; }
+      .lab-modebar button { flex:1 1 100%; }
+      .attic-cutaway .svg-small { font-size:14px; }
+      .attic-cutaway .svg-label { font-size:16px; }
+      .attic-cutaway .svg-muted { font-size:13px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .attic-cutaway .lab-heat, .attic-cutaway .lab-air-leak, .attic-cutaway .lab-vent { animation:none !important; }
+      .attic-cutaway .insulation-extra, .lab-modebar button, .hotspot-buttons button { transition:none !important; }
+    }
+
+
+    /* Second SVG: material placement visualizer */
+    .material-visualizer { margin:23px 0 29px; padding:clamp(17px,3vw,23px); border:1px solid var(--line); border-radius:18px; background:var(--surface-soft); }
+    .material-visualizer-head { display:flex; align-items:flex-start; justify-content:space-between; gap:15px; margin-bottom:13px; }
+    .material-visualizer-head h3 { margin:0 0 5px !important; font-size:1rem !important; }
+    .material-visualizer-head p { margin:0 !important; font-size:.76rem !important; }
+    .material-visual-tabs { display:flex; flex-wrap:wrap; gap:7px; margin:15px 0 12px; }
+    .material-visual-tabs button { min-height:37px; padding:8px 12px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--muted); font-size:.71rem; font-weight:760; cursor:pointer; }
+    .material-visual-tabs button[aria-pressed="true"] { border-color:var(--green); background:var(--green); color:#fff; }
+    .material-visual-stage { overflow:hidden; border:1px solid rgba(72,103,78,.16); border-radius:14px; background:#f1f4eb; }
+    .material-visual-svg { display:block; width:100%; height:auto; }
+    .material-visual-svg text { font-family:Inter,ui-sans-serif,system-ui,sans-serif; }
+    .material-visual-svg .material-layer { opacity:0; transition:opacity .25s ease; }
+    #material-visualizer[data-material="batts"] .material-batts,
+    #material-visualizer[data-material="blown"] .material-blown,
+    #material-visualizer[data-material="cellulose"] .material-cellulose,
+    #material-visualizer[data-material="roofline"] .material-roofline { opacity:1; }
+    .material-visual-caption { min-height:54px; margin:11px 0 0 !important; padding:11px 13px; border-left:3px solid var(--orange); border-radius:0 10px 10px 0; background:var(--surface); font-size:.76rem !important; line-height:1.65 !important; }
+    .material-visual-caption strong { color:var(--green); }
+    @media(max-width:760px) { .material-visualizer-head { display:block; } }
+    @media(max-width:520px) { .material-visual-tabs button { flex:1 1 calc(50% - 7px); } }
+    @media(prefers-reduced-motion:reduce) { .material-visual-svg .material-layer { transition:none !important; } }
+
 </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Attic Insulation Types and Cost Factors: A Homeowner Guide | Home Energy Upgrade", "description": "Compare attic insulation materials, understand R-value, air sealing, ventilation and the project details that influence installed cost.", "datePublished": "2026-11-26", "dateModified": "2026-11-26", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.energyshapes.com/guides/attic-insulation-types-cost"}, "author": {"@type": "Organization", "name": "Home Energy Upgrade", "url": "https://www.energyshapes.com/about"}, "publisher": {"@type": "Organization", "name": "Home Energy Upgrade", "url": "https://www.energyshapes.com/"}, "inLanguage": "en"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Attic Insulation Types and Cost Factors: A Homeowner Guide | Home Energy Upgrade", "description": "Compare attic insulation types, understand R-value and RSI, explore an interactive attic cutaway, and estimate material quantities from manufacturer coverage data.", "datePublished": "2026-11-26", "dateModified": "2026-12-08", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.energyshapes.com/guides/attic-insulation-types-cost"}, "author": {"@type": "Organization", "name": "Home Energy Upgrade", "url": "https://www.energyshapes.com/about"}, "publisher": {"@type": "Organization", "name": "Home Energy Upgrade", "url": "https://www.energyshapes.com/"}, "inLanguage": "en"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.energyshapes.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.energyshapes.com/#guides"}, {"@type": "ListItem", "position": 3, "name": "Attic Insulation Types and Cost Factors: A Homeowner Guide", "item": "https://www.energyshapes.com/guides/attic-insulation-types-cost"}]}</script>
 </head>
 <body>
@@ -662,11 +816,118 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
   </header>
-<main id="main"><section class="page-hero" id="hero"><div class="container page-hero-inner"><div><div class="eyebrow">Insulation and building envelope</div><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/index">Home</a><span aria-hidden="true">/</span><a href="/index#guides">Guides</a><span aria-hidden="true">/</span><span aria-current="page">Attic Insulation Types and Cost Factors: A Homeowner Guide</span></nav><h1>Attic insulation: materials, performance and <em>cost factors</em></h1><p class="page-intro">The right attic insulation depends on the existing roof and ceiling assembly, climate, access, moisture conditions and target thermal performance. Learn how common materials differ and what a complete installation quote should include.</p></div><div class="page-hero-art" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-layers"/></svg></div></div></section><section class="detail-section"><div class="container detail-layout"><article class="content-panel article-content"><p class="lead">Attic insulation is not simply a question of choosing the thickest product. A durable upgrade considers heat flow, air leakage, moisture, ventilation, access and the condition of the existing roof and ceiling. The work should be planned as part of the whole building, not as an isolated pile of material.</p><div class="guide-meta"><span>Published: 26 November 2026</span><span>By Home Energy Upgrade</span><span>Home envelope guide</span><span>General information for homeowners</span></div>
-<div class="guide-toc"><h2>In this guide</h2><ol><li><a href="#r-value">Understand R-value</a></li><li><a href="#materials">Compare attic insulation types</a></li><li><a href="#air-sealing">Air sealing and ventilation</a></li><li><a href="#cost-factors">What changes project cost?</a></li><li><a href="#before-work">What to check before work begins</a></li></ol></div>
+<main id="main"><section class="page-hero" id="hero"><div class="container page-hero-inner"><div><div class="eyebrow">Insulation and building envelope</div><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/index">Home</a><span aria-hidden="true">/</span><a href="/index#guides">Guides</a><span aria-hidden="true">/</span><span aria-current="page">Attic Insulation Types and Cost Factors: A Homeowner Guide</span></nav><h1>Attic insulation: materials, performance and <em>cost factors</em></h1><p class="page-intro">The right attic insulation depends on the existing roof and ceiling assembly, climate, access, moisture conditions and target thermal performance. Learn how common materials differ and what a complete installation quote should include.</p></div><div class="page-hero-art" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-layers"/></svg></div></div></section><section class="detail-section"><div class="container detail-layout"><article class="content-panel article-content"><p class="lead">Attic insulation is not simply a question of choosing the thickest product. A durable upgrade considers heat flow, air leakage, moisture, ventilation, access and the condition of the existing roof and ceiling. The work should be planned as part of the whole building, not as an isolated pile of material.</p><div class="guide-meta"><span>Published: 26 November 2026</span><span>Updated: 8 December 2026</span><span>By Home Energy Upgrade</span><span>Home envelope guide</span><span>General information for homeowners</span></div>
+<div class="guide-toc"><h2>In this guide</h2><ol>
+<li><a href="#attic-anatomy">Explore the attic cutaway</a></li>
+<li><a href="#r-value">Understand R-value and RSI</a></li>
+<li><a href="#attic-setup">Identify your attic type</a></li>
+<li><a href="#materials">Compare insulation materials</a></li>
+<li><a href="#material-visualizer">See how materials fit</a></li>
+<li><a href="#material-helper">Find a sensible starting point</a></li>
+<li><a href="#air-sealing">Air sealing and ventilation</a></li>
+<li><a href="#cost-factors">What changes installed cost?</a></li>
+<li><a href="#coverage-calculator">Estimate material quantities</a></li>
+<li><a href="#project-sequence">Plan the work in the right order</a></li>
+<li><a href="#before-work">Use the pre-installation checklist</a></li>
+<li><a href="#attic-faq">Common homeowner questions</a></li>
+</ol></div>
+<section class="attic-lab" id="attic-anatomy" aria-labelledby="attic-lab-title" data-build-mode="existing">
+  <div class="attic-lab-head">
+    <div><span class="eyebrow">See the building, not just the product</span><h3 id="attic-lab-title">Explore how an attic actually works</h3><p>Change the project stage to see why insulation, air sealing and a clear ventilation route solve different parts of the problem.</p></div>
+    <span class="lab-label">Interactive SVG cutaway</span>
+  </div>
+  <div class="lab-modebar" role="group" aria-label="Compare attic improvement stages">
+    <button type="button" data-build-button="existing" aria-pressed="true">1. Existing gaps</button>
+    <button type="button" data-build-button="topup" aria-pressed="false">2. Add insulation</button>
+    <button type="button" data-build-button="sealed" aria-pressed="false">3. Insulate + air seal</button>
+  </div>
+  <div class="lab-stage">
+    <svg class="attic-cutaway" viewBox="0 0 800 470" role="img" aria-labelledby="attic-svg-title attic-svg-desc">
+      <title id="attic-svg-title">Cutaway diagram of a vented attic and insulated ceiling</title>
+      <desc id="attic-svg-desc">A house cross-section shows the roof deck, attic space, a soffit-to-ridge ventilation route, insulation over the ceiling, a ceiling hatch and service penetrations. Animated arrows illustrate heat flow and indoor air leakage.</desc>
+      <defs>
+        <linearGradient id="attic-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7f0e6"/><stop offset="1" stop-color="#f7f4e9"/></linearGradient>
+        <linearGradient id="attic-room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8e9"/><stop offset="1" stop-color="#f3e8d5"/></linearGradient>
+        <pattern id="attic-insulation-pattern" width="18" height="14" patternUnits="userSpaceOnUse"><path d="M-3 11 Q2 1 8 8 T20 6" fill="none" stroke="#769b65" stroke-width="2" opacity=".62"/><circle cx="13" cy="3" r="1.4" fill="#91ad7b"/></pattern>
+        <pattern id="attic-wood-pattern" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 18 L20 2" stroke="#9b805d" stroke-width="1" opacity=".22"/></pattern>
+        <marker id="attic-arrow-heat" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d77c45"/></marker>
+        <marker id="attic-arrow-air" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#bd7651"/></marker>
+        <marker id="attic-arrow-vent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4e9aa0"/></marker>
+      </defs>
+      <rect width="800" height="470" fill="url(#attic-sky)"/>
+      <circle cx="690" cy="77" r="27" fill="#edb77c" opacity=".88"/><circle cx="690" cy="77" r="42" fill="none" stroke="#edb77c" opacity=".3" stroke-width="2"/>
+      <path d="M40 430 H760" stroke="#91a88a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M135 229 L400 62 L665 229" fill="none" stroke="#75624f" stroke-width="20" stroke-linejoin="round"/>
+      <path d="M145 224 L400 75 L655 224" fill="none" stroke="#b99569" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M165 220 L400 88 L635 220" fill="none" stroke="#e1c59e" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M196 190 L196 271 M270 149 L270 271 M344 108 L344 271 M456 108 L456 271 M530 149 L530 271 M604 190 L604 271" stroke="#b58e63" stroke-width="8" opacity=".55"/>
+      <path d="M160 226 L160 420 L640 420 L640 226" fill="#f4f0e6" stroke="#9b8063" stroke-width="5"/>
+      <rect x="167" y="282" width="466" height="133" fill="url(#attic-room)"/>
+      <path d="M166 276 H634" stroke="#725e49" stroke-width="9" stroke-linecap="round"/>
+      <path d="M176 266 H624 V275 H176Z" fill="#88a978"/>
+      <path d="M176 266 H624 V275 H176Z" fill="url(#attic-insulation-pattern)"/>
+      <path class="insulation-extra" d="M176 245 Q190 237 207 245 L225 239 L244 245 L263 239 L282 245 L301 239 L320 245 L339 239 L358 245 L377 239 L396 245 L415 239 L434 245 L453 239 L472 245 L491 239 L510 245 L529 239 L548 245 L567 239 L586 245 L605 239 L624 245 V266 H176Z" fill="#b6cf9c"/>
+      <path class="insulation-extra" d="M176 245 Q190 237 207 245 L225 239 L244 245 L263 239 L282 245 L301 239 L320 245 L339 239 L358 245 L377 239 L396 245 L415 239 L434 245 L453 239 L472 245 L491 239 L510 245 L529 239 L548 245 L567 239 L586 245 L605 239 L624 245 V266 H176Z" fill="url(#attic-insulation-pattern)"/>
+      <path d="M164 235 L188 221 L207 248 L207 276" fill="none" stroke="#658b66" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M636 235 L612 221 L593 248 L593 276" fill="none" stroke="#658b66" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M148 224 L164 224 M636 224 L652 224" stroke="#4e9aa0" stroke-width="7" stroke-linecap="round"/>
+      <path d="M400 62 L400 75" stroke="#4e9aa0" stroke-width="8" stroke-linecap="round"/>
+      <path class="lab-vent" d="M157 218 Q195 183 250 166 Q330 131 400 91 Q480 132 550 166 Q605 184 643 218" marker-end="url(#attic-arrow-vent)"/>
+      <path class="lab-heat" d="M340 364 C322 332 350 313 337 282 C325 253 342 225 360 205" marker-end="url(#attic-arrow-heat)"/>
+      <path class="lab-heat" d="M470 358 C456 326 482 306 470 277 C458 248 476 224 493 204" marker-end="url(#attic-arrow-heat)"/>
+      <path class="lab-air-leak" d="M298 369 C288 340 313 324 301 301 C295 289 297 282 301 272" marker-end="url(#attic-arrow-air)"/>
+      <path class="lab-air-leak" d="M572 369 C588 339 563 321 578 300 L578 270" marker-end="url(#attic-arrow-air)"/>
+      <path d="M296 276 L306 276 M570 276 L584 276" stroke="#b85f45" stroke-width="5" stroke-linecap="round"/>
+      <path d="M572 251 V276 H611 V251" fill="#e4d4b9" stroke="#8e7658" stroke-width="3"/>
+      <rect x="319" y="277" width="15" height="44" rx="3" fill="#b8a58c" stroke="#806f59" stroke-width="2"/>
+      <path d="M326 277 V246" stroke="#806f59" stroke-width="5"/>
+      <path d="M476 275 V300 Q476 308 484 308 H508" fill="none" stroke="#78949a" stroke-width="7" stroke-linecap="round"/>
+      <path d="M508 308 L526 308" stroke="#78949a" stroke-width="7"/>
+      <rect x="220" y="329" width="61" height="51" rx="5" fill="#bfd0bd" stroke="#6b8a71" stroke-width="3"/>
+      <path d="M250 329 V380 M220 354 H281" stroke="#6b8a71" stroke-width="2"/>
+      <rect x="355" y="374" width="138" height="31" rx="11" fill="#8ca58e"/><rect x="369" y="355" width="109" height="38" rx="12" fill="#9eb69e"/>
+      <path d="M370 405 V414 M478 405 V414" stroke="#735f4c" stroke-width="5" stroke-linecap="round"/>
+      <rect x="545" y="348" width="38" height="58" rx="4" fill="#d9c5a4" stroke="#a58b67" stroke-width="2"/>
+      <path d="M551 360 H577 M551 369 H577" stroke="#a58b67" stroke-width="2"/>
+      <text x="400" y="145" text-anchor="middle" class="svg-small" fill="#417e83">SOFFIT → RIDGE AIR PATH</text>
+      <text x="400" y="232" text-anchor="middle" class="svg-muted" fill="#5d705e">ATTIC SPACE</text>
+      <text x="400" y="302" text-anchor="middle" class="svg-small" fill="#806d56">CEILING / AIR BARRIER</text>
+      <text x="400" y="448" text-anchor="middle" class="svg-small" fill="#6d7d70">CONDITIONED LIVING SPACE</text>
+      <text x="180" y="207" class="svg-muted" fill="#4e8185">SOFFIT INLET</text>
+      <text x="608" y="207" text-anchor="end" class="svg-muted" fill="#4e8185">EAVE BAFFLE</text>
+      <text x="529" y="340" class="svg-muted" fill="#8b6841">INSULATED HATCH</text>
+      <text x="310" y="327" class="svg-muted" fill="#9b604a">PENETRATION</text>
+      <g transform="translate(31 28)"><rect width="116" height="28" rx="14" fill="#fff" opacity=".86"/><circle cx="14" cy="14" r="5" fill="#d77c45"/><text x="27" y="18" class="svg-muted" fill="#725b46">HEAT FLOW</text></g>
+      <g transform="translate(31 62)"><rect width="116" height="28" rx="14" fill="#fff" opacity=".86"/><circle cx="14" cy="14" r="5" fill="#bd7651"/><text x="27" y="18" class="svg-muted" fill="#725b46">AIR LEAKAGE</text></g>
+      <g transform="translate(31 96)"><rect width="153" height="28" rx="14" fill="#fff" opacity=".86"/><circle cx="14" cy="14" r="5" fill="#4e9aa0"/><text x="27" y="18" class="svg-muted" fill="#426e73">VENTILATION ROUTE</text></g>
+      <text x="400" y="18" text-anchor="middle" class="svg-muted" fill="#6e7f73">SIMPLIFIED VENTED ATTIC — NOT A CONSTRUCTION DETAIL</text>
+    </svg>
+  </div>
+  <p class="lab-caption" id="attic-mode-caption" aria-live="polite"><strong>Existing gaps:</strong> Thin or uneven insulation slows some heat flow, but gaps in the ceiling air barrier can still let warm, moisture-bearing indoor air reach the attic.</p>
+  <div class="lab-hotspots">
+    <div class="hotspot-buttons" role="group" aria-label="Explore attic details">
+      <button type="button" data-hotspot="hatch" aria-pressed="true">Attic hatch</button>
+      <button type="button" data-hotspot="penetrations" aria-pressed="false">Ceiling gaps</button>
+      <button type="button" data-hotspot="eaves" aria-pressed="false">Eaves and baffles</button>
+      <button type="button" data-hotspot="exhaust" aria-pressed="false">Exhaust ducts</button>
+    </div>
+    <p class="hotspot-description" id="hotspot-description" aria-live="polite">An attic hatch is part of the ceiling boundary. A suitable gasket and insulated cover can reduce leakage, but the hatch must still open, close and latch safely.</p>
+  </div>
+  <p class="lab-footnote">The orange arrows illustrate a simplified cold-weather heat-loss path, not a measured simulation. The example shows a common vented attic; cathedral ceilings, unvented roof assemblies and other designs need different details.</p>
+</section>
+
 <h2 id="r-value">What R-value tells you—and what it does not</h2>
-<p>R-value describes a material's resistance to heat flow: a higher R-value means greater resistance under the stated test conditions. For an installed attic system, the overall result also depends on thickness, continuity, compression, gaps, thermal bridges, wind washing and air movement through or around the insulation. A product label is not a guarantee that the installed attic will perform to that number.</p>
-<p>Recommended insulation levels vary by climate zone, building code, roof design and whether the attic floor or roofline forms the thermal boundary. Do not copy an R-value from a different country or climate. Check your local building authority or energy agency, and ask the installer to state the existing and proposed total R-value and the method used to estimate it. The U.S. Department of Energy explains R-value and material considerations in its <a href="https://www.energy.gov/sites/default/files/2021-11/ES-HomeInsulation_081721E-a.pdf" target="_blank" rel="noopener noreferrer">Consumer Guide to Home Insulation</a>.</p>
+<p>R-value describes resistance to heat flow: a higher value means greater resistance under the stated test conditions. For an installed attic system, the result also depends on thickness, continuity, compression, gaps, thermal bridges, wind washing and air movement through or around the insulation. A product label is not a guarantee that the whole attic will perform to that number. Ask for the installed depth, coverage and product-specific performance rather than relying on a bag label alone.</p>
+<p>Recommended insulation levels vary by climate, building code, roof design and whether the attic floor or roofline forms the thermal boundary. In the United States, specifications are commonly expressed as R-values using U.S. customary units; in metric markets, specifications may use RSI in m²·K/W. These are different unit systems, so do not compare the numbers as if they were interchangeable. Ask the installer to state the unit, test basis, existing level and proposed total level. The U.S. Department of Energy explains R-value and material considerations in its <a href="https://www.energy.gov/sites/default/files/2021-11/ES-HomeInsulation_081721E-a.pdf" target="_blank" rel="noopener noreferrer">Consumer Guide to Home Insulation</a>.</p>
+
+<h2 id="attic-setup">First identify which part of the roof is the thermal boundary</h2>
+<p>Before comparing products, work out where the insulation belongs. In a common vented attic, the ceiling below the attic is the thermal and air-control boundary; the attic space above it remains outside the conditioned living area. In a designed unvented or conditioned roof assembly, the boundary may instead follow the roofline. These are different systems, not two interchangeable ways to add more material.</p>
+<div class="boundary-grid">
+  <div class="boundary-card"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M5 23 24 7l19 16M9 22v20h30V22M13 32h22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 29h24" stroke="#d49b61" stroke-width="5" stroke-linecap="round"/><path d="M15 18h18" stroke="#5b9a9d" stroke-width="2" stroke-dasharray="3 3"/></svg><h3>Vented attic floor</h3><p>Insulation is normally continuous across the ceiling plane, with designed ventilation paths kept clear at the eaves and roof.</p></div>
+  <div class="boundary-card"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M5 23 24 7l19 16M9 22v20h30V22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 22 24 11l14 11" stroke="#d49b61" stroke-width="6" stroke-linecap="round"/><path d="M12 27v12M36 27v12" stroke="#5b9a9d" stroke-width="2" stroke-dasharray="3 3"/></svg><h3>Conditioned roofline</h3><p>Insulation follows the roof slope. Moisture, vapour control, ventilation strategy and fire protection need assembly-specific design.</p></div>
+  <div class="boundary-card"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M5 23 24 7l19 16M9 22v20h30V22M24 7v35M13 30h22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 28h10M27 28h10" stroke="#d49b61" stroke-width="5" stroke-linecap="round"/></svg><h3>Complex or split attic</h3><p>Knee walls, small voids, dormers and inaccessible roof pockets can create more than one boundary. Map each section before work starts.</p></div>
+</div>
+
 <h2 id="materials">Common attic insulation types</h2>
 <h3>Fiberglass batts and rolls</h3>
 <p>Fiberglass batts are supplied in flexible pre-cut or roll form and are often installed between framing members. They can be practical where the attic floor is accessible and framing bays are regular. The material needs to fit around joists and obstructions without large gaps or compression. Poorly fitted batts, voids around wiring or framing and wind washing can reduce the performance of the assembly. Batts are less convenient around crowded or irregular spaces.</p>
@@ -677,17 +938,144 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <h3>Rigid boards and spray-applied products</h3>
 <p>Rigid foam boards and spray-applied foam may be considered for specific roofline, access or detailing situations. They are not interchangeable with loose-fill insulation and may alter drying potential, ventilation strategy or fire-protection requirements. Their use should be designed for the actual roof assembly and installed by appropriately trained professionals. Foam products can require careful attention to vapour control, thermal barriers and manufacturer instructions.</p>
 <div class="guide-table-wrap"><table class="guide-table"><thead><tr><th>Material</th><th>Where it is commonly used</th><th>Practical considerations</th></tr></thead><tbody><tr><td>Fiberglass batts</td><td>Regular open attic-floor bays</td><td>Needs accurate cutting and fitting around joists and obstructions.</td></tr><tr><td>Blown fiberglass</td><td>Attic floors and irregular spaces</td><td>Depth, coverage and air movement need to be controlled.</td></tr><tr><td>Loose-fill cellulose</td><td>Attic floors and some specialist cavity applications</td><td>Correct installed density, moisture management and clearances matter.</td></tr><tr><td>Rigid board / spray foam</td><td>Specific roofline, edge or constrained assemblies</td><td>Requires design attention to fire, moisture, vapour and ventilation rules.</td></tr></tbody></table></div>
+
+<section class="material-visualizer" id="material-visualizer" data-material="batts" aria-labelledby="material-visualizer-title">
+  <div class="material-visualizer-head"><div><span class="eyebrow">Installation, not just material names</span><h3 id="material-visualizer-title">See where different insulation systems go</h3><p>Select a material to highlight its typical position in a simplified roof section.</p></div></div>
+  <div class="material-visual-tabs" role="group" aria-label="Select an insulation system">
+    <button type="button" data-material-button="batts" aria-pressed="true">Fiberglass batts</button>
+    <button type="button" data-material-button="blown" aria-pressed="false">Blown fiberglass</button>
+    <button type="button" data-material-button="cellulose" aria-pressed="false">Loose-fill cellulose</button>
+    <button type="button" data-material-button="roofline" aria-pressed="false">Roofline foam</button>
+  </div>
+  <div class="material-visual-stage">
+    <svg class="material-visual-svg" viewBox="0 0 760 300" role="img" aria-labelledby="material-svg-title material-svg-desc">
+      <title id="material-svg-title">Typical locations of attic insulation materials</title>
+      <desc id="material-svg-desc">A simplified attic section shows the ceiling plane, joists and sloped roof. Controls highlight fiberglass batts between joists, blown fiberglass or cellulose across the attic floor, or a roofline foam layer.</desc>
+      <defs>
+        <pattern id="mat-batt-pattern" width="18" height="13" patternUnits="userSpaceOnUse"><path d="M0 7 Q4 0 9 7 T18 7" fill="none" stroke="#b67f42" stroke-width="2"/><path d="M-3 12 Q3 5 8 12 T19 12" fill="none" stroke="#d5a35f" stroke-width="1.5"/></pattern>
+        <pattern id="mat-glass-pattern" width="14" height="12" patternUnits="userSpaceOnUse"><path d="M2 3l3 2-2 3m6-5 3 3-3 3" fill="none" stroke="#6f9b87" stroke-width="1.5"/></pattern>
+        <pattern id="mat-cellulose-pattern" width="13" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#847b68"/><circle cx="9" cy="8" r="1.8" fill="#a19780"/><path d="M1 10l3-2" stroke="#847b68" stroke-width="1"/></pattern>
+      </defs>
+      <rect width="760" height="300" fill="#f1f4eb"/>
+      <path d="M98 218 L380 36 L662 218" fill="none" stroke="#75624f" stroke-width="18" stroke-linejoin="round"/>
+      <path d="M112 216 L380 50 L648 216" fill="none" stroke="#b99569" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M170 178 L170 234 M270 116 L270 234 M380 50 L380 234 M490 116 L490 234 M590 178 L590 234" stroke="#ad8b63" stroke-width="10" opacity=".7"/>
+      <path d="M138 236 H622" stroke="#6d5c49" stroke-width="9" stroke-linecap="round"/>
+      <path d="M150 244 H610" stroke="#a18a6b" stroke-width="3"/>
+      <path d="M140 260 H620" stroke="#8f9e87" stroke-width="2" stroke-dasharray="6 6"/>
+      <text x="380" y="95" text-anchor="middle" fill="#647b69" font-size="13" font-weight="760" letter-spacing="1.1">ATTIC / ROOF SPACE</text>
+      <text x="380" y="286" text-anchor="middle" fill="#69786c" font-size="12" font-weight="760" letter-spacing="1">CEILING PLANE — TYPICAL FLOOR-INSULATION LOCATION</text>
+      <g class="material-layer material-batts">
+        <rect x="181" y="204" width="78" height="30" rx="7" fill="#e6c58e"/><rect x="181" y="204" width="78" height="30" rx="7" fill="url(#mat-batt-pattern)"/>
+        <rect x="281" y="142" width="88" height="92" rx="7" fill="#e6c58e"/><rect x="281" y="142" width="88" height="92" rx="7" fill="url(#mat-batt-pattern)"/>
+        <rect x="391" y="142" width="88" height="92" rx="7" fill="#e6c58e"/><rect x="391" y="142" width="88" height="92" rx="7" fill="url(#mat-batt-pattern)"/>
+        <rect x="501" y="204" width="78" height="30" rx="7" fill="#e6c58e"/><rect x="501" y="204" width="78" height="30" rx="7" fill="url(#mat-batt-pattern)"/>
+        <text x="380" y="132" text-anchor="middle" fill="#8e6438" font-size="12" font-weight="800">FLEXIBLE BATTS FITTED IN BAYS</text>
+      </g>
+      <g class="material-layer material-blown">
+        <path d="M130 233 Q148 217 166 222 Q180 204 200 216 Q221 196 242 215 Q263 202 286 216 Q309 195 332 214 Q353 200 376 214 Q398 193 422 213 Q444 198 467 214 Q488 199 512 216 Q534 201 554 219 Q578 203 598 222 Q615 214 630 233Z" fill="#b5d2bd" stroke="#719780" stroke-width="2"/>
+        <path d="M130 233 Q148 217 166 222 Q180 204 200 216 Q221 196 242 215 Q263 202 286 216 Q309 195 332 214 Q353 200 376 214 Q398 193 422 213 Q444 198 467 214 Q488 199 512 216 Q534 201 554 219 Q578 203 598 222 Q615 214 630 233Z" fill="url(#mat-glass-pattern)"/>
+        <text x="380" y="178" text-anchor="middle" fill="#4e7862" font-size="12" font-weight="800">LOOSE FIBRES COVER JOISTS AND VOIDS</text>
+        <path d="M646 199 V232 M640 199 H652 M640 232 H652" stroke="#4e7862" stroke-width="2"/>
+        <text x="659" y="219" fill="#4e7862" font-size="10" font-weight="750">DEPTH</text>
+      </g>
+      <g class="material-layer material-cellulose">
+        <path d="M130 233 Q145 214 164 224 Q181 203 201 219 Q221 197 244 217 Q264 202 287 218 Q309 194 332 216 Q354 199 377 216 Q399 193 422 215 Q445 197 468 217 Q490 198 513 219 Q535 199 557 221 Q580 203 601 224 Q617 216 630 233Z" fill="#c6bda8" stroke="#8b826e" stroke-width="2"/>
+        <path d="M130 233 Q145 214 164 224 Q181 203 201 219 Q221 197 244 217 Q264 202 287 218 Q309 194 332 216 Q354 199 377 216 Q399 193 422 215 Q445 197 468 217 Q490 198 513 219 Q535 199 557 221 Q580 203 601 224 Q617 216 630 233Z" fill="url(#mat-cellulose-pattern)"/>
+        <text x="380" y="178" text-anchor="middle" fill="#746a55" font-size="12" font-weight="800">RECYCLED-FIBRE LOOSE FILL</text>
+        <path d="M646 199 V232 M640 199 H652 M640 232 H652" stroke="#746a55" stroke-width="2"/>
+        <text x="659" y="219" fill="#746a55" font-size="10" font-weight="750">DEPTH</text>
+      </g>
+      <g class="material-layer material-roofline">
+        <path d="M111 218 L380 51 L649 218" fill="none" stroke="#78aeb8" stroke-width="22" stroke-linejoin="round"/>
+        <path d="M111 218 L380 51 L649 218" fill="none" stroke="#d6eef0" stroke-width="7" stroke-linejoin="round" stroke-dasharray="5 8"/>
+        <text x="380" y="151" text-anchor="middle" fill="#3f7d87" font-size="12" font-weight="800">INSULATION FOLLOWS THE ROOFLINE</text>
+      </g>
+    </svg>
+  </div>
+  <p class="material-visual-caption" id="material-visual-caption" aria-live="polite"><strong>Fiberglass batts:</strong> Flexible sections fit between joists. They need careful cutting around framing and services, without gaps or compression.</p>
+  <p class="widget-hint">Illustrative placements only. Actual products, thicknesses, fire protection, vapour control and ventilation details must follow the product instructions and the design of the roof assembly.</p>
+</section>
+
+<section class="decision-widget" id="material-helper" aria-labelledby="material-helper-title">
+  <div class="widget-heading"><span class="widget-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9.5v10h13v-10M9 19.5v-6h6v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 4h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><div><h3 id="material-helper-title">Find a sensible starting point for your attic</h3><p>Choose the situation that most closely matches your home. This narrows the questions to ask; it does not replace an inspection or local specification.</p></div></div>
+  <div class="widget-field"><label for="attic-profile">What best describes the attic?</label><select id="attic-profile">
+    <option value="open">Accessible attic floor with regular joist bays</option>
+    <option value="irregular">Attic floor with many obstructions or irregular spaces</option>
+    <option value="roofline">Sloped ceiling, cathedral ceiling or flat roof</option>
+    <option value="damp">Wet insulation, active leak or signs of condensation</option>
+    <option value="vermiculite">Older loose-fill insulation that may be vermiculite</option>
+    <option value="unknown">I cannot identify the attic construction yet</option>
+  </select></div>
+  <div class="decision-result" id="attic-profile-result" aria-live="polite"><strong>Compare batts with loose-fill</strong><p>Batts can suit clear, regular joist bays when cut and fitted carefully. Loose-fill may be easier to distribute around obstructions. Compare complete installed coverage, not just the material name.</p><p class="decision-caveat">Before selecting a product, confirm the required thermal level, moisture condition, air barrier, ventilation design and safety clearances.</p></div>
+</section>
+
 <h2 id="air-sealing">Air sealing and ventilation belong in the plan</h2>
 <p>Insulation slows heat flow through the building envelope; it does not automatically seal every crack. Air can move through gaps around attic hatches, plumbing and wiring penetrations, top plates, exhaust ducts, chimneys and other openings. That movement can carry heat and moisture into the attic and bypass insulation. A thorough project identifies appropriate leakage paths and seals them with materials suitable for the location and fire-safety requirements.</p>
 <p>Air sealing and ventilation must be considered together. A roof assembly needs a deliberate moisture-management strategy, including correct bathroom and kitchen exhaust termination, suitable attic ventilation where required and safe combustion-air arrangements for fuel-burning appliances. Blocking soffit vents with insulation or sealing around hot flues with ordinary foam can create serious problems. Ask the contractor how ventilation paths and required clearances will be preserved.</p>
+<p>Do not assume that adding more vents or installing a powered attic fan is automatically the answer. Ventilation must be designed for the actual roof assembly and local requirements. Natural Resources Canada notes that ventilation does not correct air leakage, and that poorly selected exhaust fans can draw conditioned house air into an attic. The sequence matters: diagnose moisture sources, establish the air-control strategy, then confirm the ventilation design.</p>
 <p>The U.S. Department of Energy's <a href="https://www.energy.gov/sites/default/files/2021-08/ES-Air%20Sealing_080421.pdf" target="_blank" rel="noopener noreferrer">Consumer Guide to Air Sealing</a> explains why air sealing must be paired with proper ventilation. The guide is U.S.-specific in some details, so local requirements still apply.</p>
 <h2 id="cost-factors">What changes the installed cost?</h2>
 <p>Quotes can differ because of the existing insulation condition, access, roof geometry, joist depth, required total R-value, material selection, labour rates and local code requirements. Other cost factors may include removing wet or damaged insulation, treating a verified pest issue, building safe access, installing attic-hatch covers, air sealing, ventilation baffles, protecting recessed lights and flues, moving stored items and disposing of waste.</p>
 <p>Some installers price by area and material depth, while others quote a complete scope. Ask for the attic area, product name, coverage rate, installed depth, estimated total R-value, preparation tasks and exclusions. A price per square foot is not meaningful without knowing what is included. Do not compare a quote that only adds loose fill with one that includes air sealing, safe clearances and removal of damaged material as if they were equivalent.</p>
+
+<section class="coverage-widget" id="coverage-calculator" aria-labelledby="coverage-title">
+  <div class="widget-heading"><span class="widget-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 6h8v4H8zM8 14h2m4 0h2M8 18h2m4 0h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><div><h3 id="coverage-title">Estimate bags from the product coverage chart</h3><p>Use the coverage printed by the manufacturer for the installed depth you intend to achieve. Different products and depths cover different areas per bag.</p></div></div>
+  <div class="coverage-fields">
+    <div class="widget-field"><label for="attic-area">Attic floor area</label><input id="attic-area" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1200"></div>
+    <div class="widget-field"><label for="attic-area-unit">Area unit</label><select id="attic-area-unit"><option value="">Choose a unit</option><option value="sq ft">Square feet (ft²)</option><option value="m²">Square metres (m²)</option></select></div>
+    <div class="widget-field"><label for="bag-coverage">Coverage per bag at your chosen depth</label><input id="bag-coverage" type="number" min="0" step="any" inputmode="decimal" placeholder="Read from product chart"><p class="widget-hint">Enter the area one bag covers in the same unit selected above.</p></div>
+    <div class="widget-field"><label for="installed-depth">Depth shown on the product chart (optional)</label><input id="installed-depth" type="text" placeholder="e.g. 300 mm / 12 in"></div>
+    <div class="widget-field"><label for="bag-price">Price per bag (optional)</label><input id="bag-price" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 38.50"></div>
+    <div class="widget-field"><label for="currency-code">Currency code</label><input id="currency-code" type="text" maxlength="5" value="USD" autocomplete="off" placeholder="USD, CAD, GBP, EUR"></div>
+  </div>
+  <div class="coverage-results" aria-live="polite">
+    <div class="coverage-result"><span>Estimated bags to cover the area</span><strong id="bag-count">—</strong></div>
+    <div class="coverage-result secondary"><span>Estimated material cost</span><strong id="material-cost">Add a bag price</strong></div>
+  </div>
+  <p class="coverage-status" id="coverage-status">Enter your attic area, choose units, and use the product chart's coverage at the intended installed depth.</p>
+  <p class="coverage-disclaimer">This is a quantity and material-only estimate, not an installed quote. It excludes labour, air sealing, baffles, access work, removal, disposal, tax and any product-specific installation allowance. Follow the manufacturer’s coverage chart and local requirements.</p>
+</section>
+
+<h2 id="project-sequence">Plan the work in the right order</h2>
+<ol class="project-steps">
+<li><strong>Inspect and diagnose</strong><span>Check roof condition, leaks, dampness, existing insulation, wiring, exhaust ducts and any suspect legacy material.</span></li>
+<li><strong>Define the thermal boundary</strong><span>Confirm whether the ceiling plane or roofline is the intended insulated and air-controlled boundary.</span></li>
+<li><strong>Repair moisture problems</strong><span>Fix water entry and investigate condensation before covering wet materials or timber.</span></li>
+<li><strong>Air seal appropriate gaps</strong><span>Seal accessible ceiling penetrations and junctions with materials suitable for the location and fire-safety rules.</span></li>
+<li><strong>Protect ventilation and clearances</strong><span>Install designed baffles, dams and protective details without blocking vents or violating hot-flue and equipment clearances.</span></li>
+<li><strong>Install and verify</strong><span>Use product coverage instructions; record installed depth, area, product, number of bags and final photographs.</span></li>
+</ol>
 <h2 id="before-work">What to check before the installer starts</h2>
 <ul><li>Are there active roof leaks, condensation, mould-like growth or damp timbers that need diagnosis first?</li><li>Are bathroom and kitchen exhausts discharged outdoors rather than into the attic?</li><li>Are recessed lights, chimneys, flues, electrical equipment and junction boxes subject to required clearances or protective enclosures?</li><li>Will soffit or other ventilation paths remain clear where the design requires them?</li><li>Will attic access, storage platforms and service equipment remain safe and accessible?</li><li>Will the contractor provide photographs, depth markers and a written description of the installed product and coverage?</li></ul>
 <div class="check-panel"><h3>Request these details in your quote</h3><ul><li>Existing condition and preparation work.</li><li>Exact insulation material and product specification.</li><li>Target R-value or local equivalent, plus installed depth.</li><li>Air sealing, baffles and moisture-management scope.</li><li>Safe clearances, waste removal, warranty and final documentation.</li></ul></div>
-<h2>Further reading and source notes</h2><ul class="source-list"><li><a href="https://www.energy.gov/sites/default/files/2021-11/ES-HomeInsulation_081721E-a.pdf" target="_blank" rel="noopener noreferrer">U.S. Department of Energy: Consumer Guide to Home Insulation</a>.</li><li><a href="https://www.energystar.gov/saveathome/seal_insulate/certified_insulation" target="_blank" rel="noopener noreferrer">ENERGY STAR: Choosing the appropriate insulation type</a>.</li><li><a href="https://www.energy.gov/sites/default/files/2021-08/ES-Air%20Sealing_080421.pdf" target="_blank" rel="noopener noreferrer">U.S. Department of Energy: Consumer Guide to Air Sealing the Home</a>.</li></ul>
+
+<div class="attic-alert" role="note"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9v5m0 3h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><strong>Stop before disturbing suspect older insulation</strong><p>Vermiculite is a pebble-like loose-fill material that may contain asbestos. Do not rake, vacuum, move or remove it yourself. Keep the material undisturbed and ask a qualified local asbestos professional how to proceed before renovation work.</p></div></div>
+<div class="quote-checklist" id="quote-checklist"><h3>Copy this checklist when requesting attic-insulation quotes</h3><ul>
+<li>What is the existing condition, and what preparation or removal is included?</li>
+<li>What exact product and installation method will be used?</li>
+<li>What installed depth, coverage per bag and total R-value or RSI are specified?</li>
+<li>Does the quote include suitable air sealing and attic-hatch treatment?</li>
+<li>How will soffit/ridge ventilation paths, flues, lights and service equipment be protected?</li>
+<li>Are access, waste removal, warranties, exclusions and final photographs included?</li>
+<li>What local code or manufacturer requirements govern the proposed assembly?</li>
+</ul><button class="quote-copy-button" id="copy-quote-checklist" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Copy quote checklist</button><p class="quote-copy-status" id="quote-copy-status" aria-live="polite"></p></div>
+<h2 id="attic-faq">Attic insulation questions homeowners often ask</h2>
+<div class="attic-faq">
+  <details><summary>Can new insulation be installed over existing attic insulation?</summary><p>Often, yes, when the existing material is dry, stable, suitable to remain and the assembly is otherwise sound. Wet, contaminated or damaged insulation needs investigation first. Existing material must not be allowed to cover vents, hot-flue clearances or equipment access. Suspect vermiculite must not be disturbed.</p></details>
+  <details><summary>Does insulation stop draughts and air leaks?</summary><p>Not necessarily. Fibrous insulation slows heat flow but is not, by itself, a reliable air barrier. Gaps at the attic hatch, ceiling joints, wiring, plumbing and ducts need appropriate air-sealing details as part of the overall project.</p></details>
+  <details><summary>Do all attics need more ventilation?</summary><p>No universal venting prescription fits every roof. A vented attic, an unvented conditioned roof and a complex older roof have different requirements. Check the existing design and local code; more vents or a powered fan should not be added as a substitute for fixing air leakage or moisture sources.</p></details>
+  <details><summary>Is fiberglass or cellulose better for an attic?</summary><p>Neither is automatically best. Batts can work well in regular open bays when fitted without gaps or compression. Loose-fill fiberglass or cellulose can cover irregular attic floors around obstructions when installed to the product’s density, depth and coverage instructions. Moisture management and installation quality matter for either.</p></details>
+  <details><summary>Why does the page estimate bags instead of giving a fixed project price?</summary><p>Installed cost depends on location, access, roof geometry, existing material, preparation, air sealing, ventilation details, labour and disposal. The calculator only estimates a base bag quantity and material cost from the coverage data and price you enter; it cannot produce a reliable installed quote.</p></details>
+</div>
+
+<h2>Further reading and source notes</h2><ul class="source-list">
+<li><a href="https://bsesc.energy.gov/energy-basics/air-sealing-existing-attics" target="_blank" rel="noopener noreferrer">U.S. Department of Energy: Air sealing existing attics</a>.</li>
+<li><a href="https://bsesc.energy.gov/energy-basics/air-barriers-ventilated-attics" target="_blank" rel="noopener noreferrer">U.S. Department of Energy: Air barriers in ventilated attics</a>.</li>
+<li><a href="https://www.energystar.gov/saveathome/seal_insulate/do-it-yourself-guide/about-attic-ventilation" target="_blank" rel="noopener noreferrer">ENERGY STAR: About attic ventilation and baffles</a>.</li>
+<li><a href="https://natural-resources.canada.ca/energy-efficiency/home-energy-efficiency/keeping-heat-section-5-roofs-attics?wbdisable=false" target="_blank" rel="noopener noreferrer">Natural Resources Canada: Keeping the Heat In — Roofs and attics</a>.</li>
+<li><a href="https://www.epa.gov/asbestos/my-attic-has-vermiculite-insulation-it-am-i-risk-should-i-take-it-out" target="_blank" rel="noopener noreferrer">U.S. Environmental Protection Agency: Vermiculite attic insulation and asbestos precautions</a>.</li>
+<li><a href="https://www.energy.gov/sites/default/files/2021-11/ES-HomeInsulation_081721E-a.pdf" target="_blank" rel="noopener noreferrer">U.S. Department of Energy: Consumer Guide to Home Insulation</a>.</li><li><a href="https://www.energystar.gov/saveathome/seal_insulate/certified_insulation" target="_blank" rel="noopener noreferrer">ENERGY STAR: Choosing the appropriate insulation type</a>.</li><li><a href="https://www.energy.gov/sites/default/files/2021-08/ES-Air%20Sealing_080421.pdf" target="_blank" rel="noopener noreferrer">U.S. Department of Energy: Consumer Guide to Air Sealing the Home</a>.</li></ul>
 <p class="editorial-scope">Editorial scope: This is a general educational guide based on the linked primary references. It is not a record of a property inspection, independent product test or a homeowner case study. Verify local requirements and current product information before acting.</p><div class="article-callout"><h3>Think beyond the insulation bag.</h3><p>Good attic work addresses the roof assembly, air leakage, moisture and ventilation as well as the insulation material itself.</p></div></article><aside class="sidebar-stack" aria-label="Related information"><div class="side-card tinted"><span class="side-icon"><svg viewBox="0 0 24 24"><use href="#i-layers"/></svg></span><h2>Compare materials</h2><p>Fiberglass and cellulose can both be suitable. The assembly, installation method and moisture conditions matter just as much as the label.</p><a class="text-link" href="/guides/fiberglass-vs-cellulose-insulation">Fiberglass vs. cellulose <svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></div><div class="side-card"><span class="side-icon"><svg viewBox="0 0 24 24"><use href="#i-home"/></svg></span><h3>Assess the whole home</h3><p>An assessment can help prioritise insulation, air sealing, ventilation and equipment upgrades.</p><a class="text-link" href="/guides/home-energy-assessment">Read the assessment guide <svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></div><div class="side-card"><span class="side-icon"><svg viewBox="0 0 24 24"><use href="#i-message"/></svg></span><h3>Send feedback</h3><p>Let us know when a reference or explanation needs review.</p><a class="text-link" href="/contact">Contact the site <svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></div></aside></div></section></main>
   <footer class="site-footer">
     <div class="container">
@@ -744,7 +1132,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if (themeToggle && themeIcon) {
         let savedTheme = null;
         try { savedTheme = localStorage.getItem('heu-theme'); } catch (_) { /* Storage may be unavailable. */ }
-        const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        // Keep the first visit light; visitors can opt into dark mode with the control.
         const applyTheme = theme => {
           document.documentElement.dataset.theme = theme;
           const dark = theme === 'dark';
@@ -752,7 +1140,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           themeToggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
           themeToggle.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
         };
-        applyTheme(savedTheme || (systemDark ? 'dark' : 'light'));
+        applyTheme(savedTheme || 'light');
         themeToggle.addEventListener('click', () => {
           const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
           applyTheme(next);
@@ -789,6 +1177,156 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           window.location.href = mailto;
         });
       }
+
+
+      // Attic cutaway: compare existing gaps, added insulation, and insulation plus air sealing.
+      const atticLab = $('.attic-lab');
+      if (atticLab) {
+        const modeCopy = {
+          existing: '<strong>Existing gaps:</strong> Thin or uneven insulation slows some heat flow, but gaps in the ceiling air barrier can still let warm, moisture-bearing indoor air reach the attic.',
+          topup: '<strong>Insulation added:</strong> A more continuous, correctly installed insulation layer reduces heat flow through the ceiling. The air-leak paths are still shown because insulation alone does not seal them.',
+          sealed: '<strong>Insulation + air sealing:</strong> The illustration now shows a more continuous insulation layer and reduced leakage paths. The designed soffit-to-ridge ventilation route remains open in this example.'
+        };
+        const caption = $('#attic-mode-caption');
+        $$('[data-build-button]', atticLab).forEach(button => {
+          button.addEventListener('click', () => {
+            const mode = button.dataset.buildButton;
+            atticLab.dataset.buildMode = mode;
+            $$('[data-build-button]', atticLab).forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+            if (caption) caption.innerHTML = modeCopy[mode] || modeCopy.existing;
+          });
+        });
+        const hotspotCopy = {
+          hatch: 'An attic hatch is part of the ceiling boundary. A suitable gasket and insulated cover can reduce leakage, but the hatch must still open, close and latch safely.',
+          penetrations: 'Gaps around wiring, pipes, ducts and wall top plates can let indoor air bypass the insulation. Seal only with materials and details suitable for the location; hot flues and electrical equipment need specific clearances.',
+          eaves: 'Baffles help preserve a designed air channel at the eaves while keeping loose-fill away from the vent opening. The correct approach depends on the roof design and local requirements.',
+          exhaust: 'Bathroom and kitchen exhaust should discharge outdoors, not into the attic. Ducts in cold spaces may also need insulation and support under local guidance.'
+        };
+        const hotspotDescription = $('#hotspot-description');
+        $$('[data-hotspot]', atticLab).forEach(button => {
+          button.addEventListener('click', () => {
+            $$('[data-hotspot]', atticLab).forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+            if (hotspotDescription) hotspotDescription.textContent = hotspotCopy[button.dataset.hotspot] || '';
+          });
+        });
+      }
+
+
+
+      // Material placement visualizer: show where each common system is typically located.
+      const materialVisualizer = $('#material-visualizer');
+      if (materialVisualizer) {
+        const materialDescriptions = {
+          batts: '<strong>Fiberglass batts:</strong> Flexible sections fit between joists. They need careful cutting around framing and services, without gaps or compression.',
+          blown: '<strong>Blown fiberglass:</strong> Loose fibres can cover an irregular attic floor and pass around many obstructions. Verify the product chart, installed depth and even coverage.',
+          cellulose: '<strong>Loose-fill cellulose:</strong> Recycled paper fibre is installed across the attic floor. Follow the specified density and depth, and keep the assembly protected from water.',
+          roofline: '<strong>Roofline foam:</strong> Foam follows the sloped roof assembly rather than simply topping up the attic floor. It can change drying and ventilation behaviour, so specialist design and fire-protection details matter.'
+        };
+        const materialCaption = $('#material-visual-caption');
+        $$('[data-material-button]', materialVisualizer).forEach(button => {
+          button.addEventListener('click', () => {
+            const material = button.dataset.materialButton;
+            materialVisualizer.dataset.material = material;
+            $$('[data-material-button]', materialVisualizer).forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+            if (materialCaption) materialCaption.innerHTML = materialDescriptions[material] || materialDescriptions.batts;
+          });
+        });
+      }
+
+      // Attic profile helper: a cautious starting point, not a material prescription.
+      const atticProfile = $('#attic-profile');
+      const profileResult = $('#attic-profile-result');
+      const profileAdvice = {
+        open: ['Compare batts with loose-fill', 'Batts can suit clear, regular joist bays when cut and fitted carefully. Loose-fill may be easier to distribute around obstructions. Compare complete installed coverage, not just the material name.', 'Confirm the required thermal level, moisture condition, air barrier, ventilation design and safety clearances before selecting a product.'],
+        irregular: ['Look closely at loose-fill options', 'Loose-fill fiberglass or cellulose may be practical for irregular attic floors with many obstructions. The installer should follow the product’s coverage and density instructions and use depth markers where specified.', 'The attic floor still needs suitable air sealing, edge protection and clear ventilation paths.'],
+        roofline: ['Design the roof assembly first', 'A sloped or cathedral ceiling, flat roof or conditioned roofline needs an assembly-specific design. Rigid boards, batts and spray-applied products are not interchangeable without checking moisture, vapour, fire and ventilation requirements.', 'Use a qualified building professional familiar with this roof type; do not simply transfer a vented-attic detail to the roofline.'],
+        damp: ['Pause before adding insulation', 'Do not cover wet insulation, damp timbers or active condensation. Identify whether water is entering from outside or moisture is moving from indoors, then repair and dry the affected assembly.', 'Investigate suspected mould and the moisture source before choosing or installing a new product.'],
+        vermiculite: ['Do not disturb the existing material', 'Older pebble-like loose-fill vermiculite may contain asbestos. Do not rake, vacuum, move or remove it yourself; keep it undisturbed and obtain advice from a qualified local asbestos professional.', 'Do not use the calculator or plan an overlay until the safety and work method have been assessed.'],
+        unknown: ['Inspect before comparing products', 'Identify the attic layout, existing insulation, roof condition, ventilation openings, ceiling penetrations, services and any signs of moisture before deciding where the thermal boundary should be.', 'If access is unsafe or the assembly is unclear, arrange a professional assessment instead of guessing from the material visible at the hatch.']
+      };
+      const updateProfile = () => {
+        if (!atticProfile || !profileResult) return;
+        const advice = profileAdvice[atticProfile.value] || profileAdvice.open;
+        profileResult.innerHTML = `<strong>${advice[0]}</strong><p>${advice[1]}</p><p class="decision-caveat">${advice[2]}</p>`;
+      };
+      if (atticProfile) {
+        atticProfile.addEventListener('change', updateProfile);
+        updateProfile();
+      }
+
+      // Material quantity estimator. Coverage is provided by the visitor from the exact product chart.
+      const areaInput = $('#attic-area');
+      const areaUnit = $('#attic-area-unit');
+      const coverageInput = $('#bag-coverage');
+      const bagPriceInput = $('#bag-price');
+      const currencyInput = $('#currency-code');
+      const depthInput = $('#installed-depth');
+      const bagCountOutput = $('#bag-count');
+      const materialCostOutput = $('#material-cost');
+      const coverageStatus = $('#coverage-status');
+      const updateCoverage = () => {
+        if (!areaInput || !areaUnit || !coverageInput || !bagCountOutput || !materialCostOutput || !coverageStatus) return;
+        const area = Number(areaInput.value);
+        const coverage = Number(coverageInput.value);
+        const unit = areaUnit.value;
+        const rawPrice = bagPriceInput ? bagPriceInput.value.trim() : '';
+        const price = rawPrice === '' ? null : Number(rawPrice);
+        if (!Number.isFinite(area) || area <= 0 || !unit || !Number.isFinite(coverage) || coverage <= 0) {
+          bagCountOutput.textContent = '—';
+          materialCostOutput.textContent = rawPrice === '' ? 'Add a bag price' : '—';
+          coverageStatus.textContent = 'Enter a positive attic area, select square feet or square metres, and enter the product chart coverage per bag in that same unit.';
+          return;
+        }
+        const bags = Math.ceil(area / coverage);
+        bagCountOutput.textContent = String(bags);
+        if (rawPrice === '') {
+          materialCostOutput.textContent = 'Add a bag price';
+        } else if (!Number.isFinite(price) || price < 0) {
+          materialCostOutput.textContent = 'Check price';
+        } else {
+          const currency = (currencyInput && currencyInput.value.trim() ? currencyInput.value.trim().toUpperCase() : 'USD');
+          materialCostOutput.textContent = `${currency} ${(bags * price).toFixed(2)}`;
+        }
+        const depth = depthInput && depthInput.value.trim() ? ` at ${depthInput.value.trim()}` : '';
+        coverageStatus.textContent = `${area.toLocaleString()} ${unit} ÷ ${coverage.toLocaleString()} ${unit} per bag${depth} = ${bags} whole bags. This is the base quantity from the values entered; verify the exact product chart and installer allowance.`;
+      };
+      [areaInput, areaUnit, coverageInput, bagPriceInput, currencyInput, depthInput].filter(Boolean).forEach(input => {
+        input.addEventListener('input', updateCoverage);
+        input.addEventListener('change', updateCoverage);
+      });
+      updateCoverage();
+
+      // Copyable contractor scope checklist with a fallback for browsers without Clipboard API access.
+      const copyChecklistButton = $('#copy-quote-checklist');
+      if (copyChecklistButton) {
+        copyChecklistButton.addEventListener('click', async () => {
+          const list = $('#quote-checklist');
+          const status = $('#quote-copy-status');
+          if (!list) return;
+          const lines = $$('li', list).map(item => `- ${item.textContent.trim()}`);
+          const text = `Attic insulation quote checklist\n${lines.join('\n')}`;
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(text);
+            } else {
+              const temporary = document.createElement('textarea');
+              temporary.value = text;
+              temporary.setAttribute('readonly', '');
+              temporary.style.position = 'fixed';
+              temporary.style.opacity = '0';
+              document.body.appendChild(temporary);
+              temporary.select();
+              const copied = document.execCommand('copy');
+              temporary.remove();
+              if (!copied) throw new Error('Copy command unavailable');
+            }
+            if (status) status.textContent = 'Checklist copied.';
+          } catch (_) {
+            if (status) status.textContent = 'Copy is unavailable in this browser; select the checklist text above.';
+          }
+        });
+      }
+
     })();
   </script>
 </body>
