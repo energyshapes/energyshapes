@@ -7,20 +7,20 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-  <meta charset="utf-8">
+<meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f5ef">
-  <meta name="description" content="Compare heat pumps and gas furnaces by climate, energy prices, seasonal performance, backup heat, installation scope and household priorities.">
+  <meta name="description" content="Heat pump vs furnace comparison: compare electric heat pumps and natural gas furnaces by efficiency, running cost, cold-weather performance, grid-outage resilience and full fuel-chain emissions.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://www.energyshapes.com/guides/heat-pump-vs-gas-furnace">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Home Energy Upgrade">
-  <meta property="og:title" content="Heat Pump vs. Gas Furnace: What Should You Compare? | Home Energy Upgrade">
-  <meta property="og:description" content="Compare heat pumps and gas furnaces by climate, energy prices, seasonal performance, backup heat, installation scope and household priorities.">
+  <meta property="og:title" content="Heat Pump vs. Gas Furnace: Efficiency, Costs, Cold Weather & Outages | Home Energy Upgrade">
+  <meta property="og:description" content="Heat pump vs furnace comparison: compare electric heat pumps and natural gas furnaces by efficiency, running cost, cold-weather performance, grid-outage resilience and full fuel-chain emissions.">
   <meta property="og:url" content="https://www.energyshapes.com/guides/heat-pump-vs-gas-furnace">
   <meta property="article:published_time" content="2026-11-26">
-  <meta property="article:modified_time" content="2026-11-26">
-  <title>Heat Pump vs Gas Furnace: What Should You Compare?</title>
+  <meta property="article:modified_time" content="2026-12-09">
+  <title>Heat Pump vs. Gas Furnace: Efficiency, Costs, Cold Weather & Outages | Home Energy Upgrade</title>
   <style>
     :root {
       color-scheme: light;
@@ -578,7 +578,7 @@
     }
 
     /* Guide-page additions */
-    .article-content p { text-align: justify; text-justify: inter-word; }
+    .article-content p { text-align: left; }
     .guide-meta { display:flex; flex-wrap:wrap; align-items:center; gap:9px 17px; margin: 0 0 22px; color:#849188; font-size:.74rem; font-weight:680; }
     .guide-meta span { display:inline-flex; align-items:center; gap:6px; }
     .guide-toc { margin: 19px 0 28px; padding: 19px 21px; border:1px solid var(--line); border-radius:16px; background:var(--surface-soft); }
@@ -604,9 +604,87 @@
     html[data-theme="dark"] .guide-toc, html[data-theme="dark"] .guide-table th { background:#1c3028; }
     html[data-theme="dark"] .check-panel { background:#20372b; border-color:#345341; }
     @media(max-width:520px){ .guide-toc ol { grid-template-columns:1fr; } }
+
+/* Heat pump vs furnace comparison tools and instructional SVGs */
+.hp-intro-note{margin:18px 0 25px;padding:17px 19px;border:1px solid #d8e5d4;border-radius:15px;background:#edf4e9;color:#466052;font-size:.86rem;line-height:1.7}
+.hp-diagram-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 28px}
+.hp-diagram-card{min-width:0;padding:17px;border:1px solid var(--line);border-radius:17px;background:var(--surface-soft)}
+.hp-diagram-card h3{margin:0 0 5px!important;font-size:.98rem!important}
+.hp-diagram-card>p{margin:0 0 10px!important;font-size:.78rem!important}
+.hp-diagram-card svg{display:block;width:100%;height:auto;overflow:visible}
+.hp-diagram-card figcaption{margin-top:10px;color:var(--muted);font-size:.75rem;line-height:1.55}
+.hp-diagram-card .flow-line{stroke-dasharray:8 8;animation:hp-flow 2.7s linear infinite}
+.hp-diagram-card .flow-dot{animation:hp-pulse 2.2s ease-in-out infinite}
+@keyframes hp-flow{to{stroke-dashoffset:-64}}
+@keyframes hp-pulse{0%,100%{opacity:.35}50%{opacity:1}}
+.hp-diagram-card .methane-dot{transform-box:fill-box;transform-origin:center;animation:methane-rise 2.8s ease-in-out infinite}
+@keyframes methane-rise{0%,100%{opacity:.25;transform:translateY(5px)}50%{opacity:1;transform:translateY(-5px)}}
+.hp-legend{display:flex;flex-wrap:wrap;gap:9px 16px;margin:10px 0 0;color:var(--muted);font-size:.72rem}
+.hp-legend span{display:inline-flex;align-items:center;gap:7px}
+.hp-legend i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.hp-interactive{margin:22px 0 28px;padding:21px;border:1px solid var(--line);border-radius:18px;background:var(--surface-soft)}
+.hp-interactive h3{margin:0 0 7px!important}
+.hp-interactive>p{margin:0 0 14px!important}
+.hp-controls{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}
+.hp-controls button{padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:.78rem;font-weight:740;cursor:pointer}
+.hp-controls button[aria-pressed="true"]{border-color:#174b3e;background:#174b3e;color:#fff}
+.hp-status{min-height:50px;margin:12px 0 0!important;padding:12px 14px;border-left:3px solid var(--green);border-radius:0 10px 10px 0;background:var(--surface);font-size:.82rem!important;line-height:1.65!important}
+.hp-outage-visual{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+.hp-outage-visual .grid-flow{stroke-dasharray:9 8;animation:hp-flow 2.4s linear infinite}
+.hp-outage-visual .power-off{opacity:0}
+.hp-outage-visual.mode-outage .grid-flow{animation:none;stroke-dasharray:3 8;opacity:.25}
+.hp-outage-visual.mode-outage .power-off{opacity:1}
+.hp-outage-visual.mode-outage .hp-load,.hp-outage-visual.mode-outage .furnace-load{opacity:.23}
+.hp-outage-visual.mode-backup .backup-route{opacity:1}
+.hp-outage-visual .backup-route{opacity:0;transition:opacity .25s ease}
+.hp-outage-visual .hp-load,.hp-outage-visual .furnace-load{transition:opacity .25s ease}
+.hp-calculator{margin:24px 0 30px;padding:23px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.hp-calculator h3{margin:0 0 6px!important}
+.hp-calculator>p{margin:0 0 16px!important}
+.hp-calc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.hp-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.hp-field label{font-size:.76rem;font-weight:740;color:var(--ink)}
+.hp-field input{width:100%;height:44px;padding:0 11px;border:1px solid var(--line);border-radius:10px;background:var(--page);color:var(--ink)}
+.hp-field small{font-size:.68rem;color:var(--muted);line-height:1.45}
+.hp-calc-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:17px}
+.hp-result{padding:14px;border-radius:12px;background:var(--green-pale)}
+.hp-result:nth-child(2){background:var(--orange-pale)}
+.hp-result:nth-child(3){background:var(--surface-soft)}
+.hp-result span{display:block;color:var(--muted);font-size:.68rem;font-weight:720}
+.hp-result strong{display:block;margin-top:5px;color:var(--green);font-size:1.12rem;line-height:1.25;overflow-wrap:anywhere}
+.hp-result:nth-child(2) strong{color:#946b40}
+.hp-result p{margin:5px 0 0!important;font-size:.68rem!important;line-height:1.45!important}
+.hp-calc-note{margin:12px 0 0!important;color:var(--muted);font-size:.72rem!important;line-height:1.6!important}
+.hp-callout{margin:20px 0;padding:17px 19px;border:1px solid #e6d9c7;border-radius:15px;background:#fbf2e8;color:#78644e;font-size:.83rem;line-height:1.7}
+.hp-callout strong{color:#76502e}
+.hp-type-switch{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.hp-type-switch button{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.75rem;font-weight:750;cursor:pointer}
+.hp-type-switch button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:white}
+.hp-type-panel{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:16px;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.hp-type-panel svg{width:100%;height:auto}
+.hp-type-panel p{margin:0!important;font-size:.82rem!important}
+.hp-faq{margin:18px 0 0;border-top:1px solid var(--line)}
+.hp-faq details{padding:15px 0;border-bottom:1px solid var(--line)}
+.hp-faq summary{cursor:pointer;color:var(--ink);font-size:.88rem;font-weight:760}
+.hp-faq details p{margin:10px 0 0!important;font-size:.84rem!important;line-height:1.7!important}
+.hp-source-note{font-size:.78rem!important}
+html[data-theme="dark"] .hp-intro-note{background:#20372b;border-color:#345341;color:#c5d7cc}
+html[data-theme="dark"] .hp-diagram-card{background:#1c3028;border-color:var(--line)}
+html[data-theme="dark"] .hp-outage-visual{background:#172822;border-color:var(--line)}
+html[data-theme="dark"] .hp-status{background:#172822}
+html[data-theme="dark"] .hp-field input{background:#1d3028;border-color:#385143}
+html[data-theme="dark"] .hp-result{background:#263f30}
+html[data-theme="dark"] .hp-result:nth-child(2){background:#40372b}
+html[data-theme="dark"] .hp-result:nth-child(3){background:#1c3028}
+html[data-theme="dark"] .hp-callout{background:#3b3025;border-color:#574431;color:#d4c2a9}
+html[data-theme="dark"] .hp-callout strong{color:#f0d0a8}
+html[data-theme="dark"] .hp-type-panel{background:#172822}
+@media(max-width:650px){.hp-diagram-grid{grid-template-columns:1fr}.hp-calc-fields{grid-template-columns:1fr}.hp-calc-results{grid-template-columns:1fr}.hp-type-panel{grid-template-columns:110px 1fr}.hp-interactive,.hp-calculator{padding:17px}}
+@media(prefers-reduced-motion:reduce){.hp-diagram-card .flow-line,.hp-diagram-card .flow-dot,.hp-diagram-card .methane-dot,.hp-outage-visual .grid-flow{animation:none!important}}
+
 </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Heat Pump vs. Gas Furnace: What Should You Compare? | Home Energy Upgrade", "description": "Compare heat pumps and gas furnaces by climate, energy prices, seasonal performance, backup heat, installation scope and household priorities.", "datePublished": "2026-11-26", "dateModified": "2026-11-26", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.energyshapes.com/guides/heat-pump-vs-gas-furnace"}, "author": {"@type": "Organization", "name": "Home Energy Upgrade", "url": "https://www.energyshapes.com/about"}, "publisher": {"@type": "Organization", "name": "Home Energy Upgrade", "url": "https://www.energyshapes.com/"}, "inLanguage": "en"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.energyshapes.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.energyshapes.com/#guides"}, {"@type": "ListItem", "position": 3, "name": "Heat Pump vs. Gas Furnace: What Should You Compare?", "item": "https://www.energyshapes.com/guides/heat-pump-vs-gas-furnace"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Heat Pump vs. Gas Furnace: Efficiency, Costs, Cold Weather & Outages | Home Energy Upgrade","description":"Compare an electric heat pump with a natural gas furnace by seasonal efficiency, energy cost, cold-weather performance, outage resilience and lifecycle emissions.","datePublished":"2026-11-26","dateModified":"2026-12-09","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.energyshapes.com/guides/heat-pump-vs-gas-furnace"},"author":{"@type":"Organization","name":"Home Energy Upgrade","url":"https://www.energyshapes.com/about"},"publisher":{"@type":"Organization","name":"Home Energy Upgrade","url":"https://www.energyshapes.com/"},"inLanguage":"en"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.energyshapes.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://www.energyshapes.com/#guides"},{"@type":"ListItem","position":3,"name":"Heat Pump vs. Gas Furnace: Efficiency, Costs, Cold Weather & Outages","item":"https://www.energyshapes.com/guides/heat-pump-vs-gas-furnace"}]}</script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -662,27 +740,315 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
   </header>
-<main id="main"><section class="page-hero" id="hero"><div class="container page-hero-inner"><div><div class="eyebrow">Heating system comparison</div><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/index">Home</a><span aria-hidden="true">/</span><a href="/index#guides">Guides</a><span aria-hidden="true">/</span><span aria-current="page">Heat Pump vs. Gas Furnace: What Should You Compare?</span></nav><h1>Heat pump vs. gas furnace: what should you <em>compare?</em></h1><p class="page-intro">A heat pump and a gas furnace deliver heat in different ways. The best choice depends on climate, local energy prices, the home’s heat loss, existing equipment, cooling needs and the cost of installation—not one efficiency number alone.</p></div><div class="page-hero-art" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heat"/></svg></div></div></section><section class="detail-section"><div class="container detail-layout"><article class="content-panel article-content"><p class="lead">A gas furnace burns fuel to produce heat. An air-source heat pump uses electricity to move heat between outdoors and indoors, and many models can provide cooling in summer as well. Comparing them fairly means looking at useful heat delivered, local energy prices, climate-specific performance and the full cost of owning the system.</p><div class="guide-meta"><span>Published: 26 November 2026</span><span>By Home Energy Upgrade</span><span>Side-by-side comparison</span><span>General information for homeowners</span></div>
-<div class="guide-toc"><h2>In this guide</h2><ol><li><a href="#how-they-work">How the systems work</a></li><li><a href="#climate">Climate and cold-weather performance</a></li><li><a href="#running-cost">Compare operating costs fairly</a></li><li><a href="#installation">Installation and backup heat</a></li><li><a href="#decision">A home-specific decision checklist</a></li></ol></div>
-<h2 id="how-they-work">How the two systems produce heat</h2>
-<p>A gas furnace burns natural gas or another fuel in a combustion chamber, transfers heat to the air and distributes that air through ducts. Its efficiency is often expressed as annual fuel utilization efficiency (AFUE) in the United States. A heat pump does not create heat by burning fuel. It uses a refrigeration cycle to move thermal energy from outdoor air into the home in heating mode, and reverses that process for cooling. Its performance is commonly described using a coefficient of performance (COP) at a stated operating condition and seasonal ratings.</p>
-<p>Because a heat pump moves heat, the heat delivered can exceed the electrical energy it consumes under suitable conditions. That does not mean every heat pump is always cheaper to run: the result depends on outdoor temperature, the model's performance curve, system design, electricity price and whether backup resistance heat or a separate furnace operates. The U.S. Department of Energy describes this transfer principle in its <a href="https://www.energy.gov/articles/pump-your-savings-heat-pumps" target="_blank" rel="noopener noreferrer">heat pump overview</a>.</p>
-<h2 id="climate">Climate and cold-weather performance</h2>
-<p>Outdoor temperature affects an air-source heat pump's heating capacity and efficiency. Modern cold-climate models are designed to operate at lower temperatures than older generations, but product performance is not identical. Check the manufacturer's capacity and efficiency tables at local winter design temperatures. Ask how the system will meet the home's load at those conditions and whether supplemental heat will be needed.</p>
-<p>A gas furnace is less directly affected by outdoor temperature in the same way, although the building still loses more heat as the weather gets colder. A furnace may be attractive where gas infrastructure already exists and electricity is expensive, while a suitable heat pump may be attractive where electricity prices and the local climate make efficient operation practical. Neither conclusion should be made without comparing local tariffs and equipment data.</p>
-<h2 id="running-cost">Compare operating costs on the same basis</h2>
-<p>Do not compare a furnace's AFUE percentage directly with a heat pump's COP or seasonal rating. They describe different systems and use different units. Instead, estimate the annual cost of delivering the same amount of useful heat to the house, using local fuel prices and realistic seasonal performance.</p>
-<p>A simplified comparison starts with the home's annual useful heating demand. For a furnace, estimate the fuel energy needed after accounting for seasonal efficiency, then multiply by the local unit price. For a heat pump, estimate the electricity needed using climate-specific seasonal performance and multiply by the electricity price. Add fixed charges or changes to service costs only where they are genuinely affected by the project. Include cooling costs if one option provides cooling and the other requires separate equipment. A professional energy model may be worthwhile for a major decision.</p>
-<div class="guide-table-wrap"><table class="guide-table"><thead><tr><th>Question</th><th>Why it changes the comparison</th></tr></thead><tbody><tr><td>What is the local electricity tariff?</td><td>A low efficient-energy cost can favour a heat pump; high peak rates can change the result.</td></tr><tr><td>What is the gas or other fuel price?</td><td>Fuel costs and fixed connection charges vary by region and over time.</td></tr><tr><td>What is the heat pump's capacity at winter design temperature?</td><td>Cold-weather output and backup operation affect seasonal electricity use.</td></tr><tr><td>How efficient is the existing system?</td><td>Replacing an old furnace or a newer high-efficiency unit produces different savings.</td></tr><tr><td>Does the home need cooling?</td><td>A heat pump can provide heating and cooling; a furnace generally requires a separate cooling system.</td></tr></tbody></table></div>
-<h2 id="installation">Installation scope, ducts and backup heat</h2>
-<p>Both systems need appropriate sizing and air distribution. A heat pump may use existing ducts if they are in good condition and can deliver the required airflow; duct leakage, inadequate return paths or poor insulation may need attention. A furnace replacement also needs a suitable heat exchanger, venting, combustion air and fuel supply. A heat pump may require electrical-circuit changes, refrigerant piping and a condensate plan.</p>
-<p>Some homes use a dual-fuel arrangement: a heat pump handles heating in milder conditions and a furnace provides heat when it is colder or when electricity economics favour the furnace. The changeover temperature and control logic should be designed for the home and local prices. It should not be guessed from a generic chart. In other homes, a properly selected heat pump uses integrated or separate backup electric heat, or no routine backup at all. The decision depends on capacity, climate, resilience needs and the design of the system.</p>
-<h2 id="decision">A home-specific decision checklist</h2>
-<ul><li>Have the home's heating and cooling loads calculated and identify envelope improvements that could reduce demand.</li><li>Confirm the available fuel types, electricity service, panel capacity and any fixed connection charges.</li><li>Compare equipment performance at local outdoor design temperatures, not only mild test conditions.</li><li>Ask how existing ducts, radiators or other heat emitters affect system design.</li><li>Include cooling, backup heat, maintenance, noise, warranty and service availability in the comparison.</li><li>Model annual energy use with local tariffs and realistic usage assumptions.</li></ul>
-<div class="check-panel"><h3>Before choosing either system</h3><ul><li>Request at least two itemised, comparable designs.</li><li>Ask for exact model numbers and performance data.</li><li>Check how the system responds to extreme weather and outages.</li><li>Verify permits, fuel safety and electrical requirements locally.</li><li>Keep a copy of the heat-load calculation and commissioning records.</li></ul></div>
-<p>For a heat pump project, see our guide to <a href="/guides/heat-pump-installation-cost">heat pump installation cost factors</a>. To understand whether the ducts can be retained or a ductless option is practical, read <a href="/guides/ducted-vs-ductless-hvac">ducted vs. ductless heating and cooling</a>.</p>
-<h2>Further reading and source notes</h2><ul class="source-list"><li><a href="https://www.energy.gov/articles/pump-your-savings-heat-pumps" target="_blank" rel="noopener noreferrer">U.S. Department of Energy: Heat pumps</a> — how heat pumps move heat.</li><li><a href="https://www.energy.gov/cmei/femp/purchasing-energy-efficient-residential-air-source-heat-pumps" target="_blank" rel="noopener noreferrer">U.S. Department of Energy: Residential air-source heat pumps</a> — performance and climate context.</li><li><a href="https://bsesc.energy.gov/sites/default/files/2024-10/Guide%20To%20Sizing%20%26%20Selecting%20Air-Source.pdf" target="_blank" rel="noopener noreferrer">Cold-climate heat-pump sizing and selection guide</a> — building and application factors.</li></ul>
-<p class="editorial-scope">Editorial scope: This is a general educational guide based on the linked primary references. It is not a record of a property inspection, independent product test or a homeowner case study. Verify local requirements and current product information before acting.</p><div class="article-callout"><h3>Choose using local numbers.</h3><p>Compare the useful heat required by your home, system performance in your climate and the energy prices you actually pay.</p></div></article><aside class="sidebar-stack" aria-label="Related information"><div class="side-card tinted"><span class="side-icon"><svg viewBox="0 0 24 24"><use href="#i-calculator"/></svg></span><h2>Start with your bills</h2><p>Use actual annual fuel use and local tariffs. Generic national averages can give a misleading result.</p><a class="text-link" href="/index#tools">Explore planning tools <svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></div><div class="side-card"><span class="side-icon"><svg viewBox="0 0 24 24"><use href="#i-wind"/></svg></span><h3>Compare air delivery</h3><p>Existing ducts or a ductless layout can change the scope and comfort of a heat-pump project.</p><a class="text-link" href="/guides/ducted-vs-ductless-hvac">Ducted vs. ductless <svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></div><div class="side-card"><span class="side-icon"><svg viewBox="0 0 24 24"><use href="#i-message"/></svg></span><h3>Send feedback</h3><p>Share a correction or suggest a future comparison.</p><a class="text-link" href="/contact">Contact the site <svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></div></aside></div></section></main>
+<main id="main">
+<section class="page-hero" id="hero">
+  <div class="container page-hero-inner">
+    <div>
+      <div class="eyebrow">Heating system comparison</div>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/index">Home</a><span aria-hidden="true">/</span><a href="/index#guides">Guides</a><span aria-hidden="true">/</span><span aria-current="page">Heat Pump vs Furnace</span>
+      </nav>
+      <h1>Heat pump vs. furnace: how does gas compare with <em>electric heating?</em></h1>
+      <p class="page-intro">Compare a central electric heat pump with a natural gas furnace by useful heat, seasonal efficiency, local energy prices, deep-cold performance, power-outage resilience and full fuel-chain emissions. The better fit depends on the home and its location—not one efficiency rating.</p>
+    </div>
+    <div class="page-hero-art" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-heat"/></svg></div>
+  </div>
+</section>
+<section class="detail-section">
+  <div class="container detail-layout">
+    <article class="content-panel article-content">
+      <p class="lead">A heat pump vs. gas furnace comparison is really a comparison between two different ways of supplying heat. A gas furnace burns natural gas to warm indoor air. An electric heat pump moves heat from outdoor air into the home and can usually reverse direction to provide cooling. To decide which is better, compare the same amount of useful heat, local tariffs, equipment performance at your winter design temperature, installation work and backup plan.</p>
+      <div class="guide-meta"><span>Published: 26 November 2026</span><span>Updated: 9 December 2026</span><span>By Home Energy Upgrade</span><span>Homeowner comparison guide</span></div>
+      <div class="guide-toc">
+        <h2>In this guide</h2>
+        <ol>
+          <li><a href="#how-they-work">How heat pumps and gas furnaces work</a></li>
+          <li><a href="#climate">Cold-weather performance</a></li>
+          <li><a href="#efficiency">Which system is more efficient?</a></li>
+          <li><a href="#running-cost">Compare running costs</a></li>
+          <li><a href="#outages">Deep cold and grid outages</a></li>
+          <li><a href="#climate-impact">Methane leaks and climate impact</a></li>
+          <li><a href="#terminology">Gas heat pumps, gas packs and central systems</a></li>
+          <li><a href="#decision">Which system is better for your home?</a></li>
+          <li><a href="#faqs">Frequently asked questions</a></li>
+        </ol>
+      </div>
+
+      <h2 id="how-they-work">Heat pump vs. gas furnace: how the two systems produce heat</h2>
+      <p>A gas furnace burns natural gas or propane in a burner. The flame heats a metal heat exchanger, and a blower moves indoor air across that exchanger and through the home's ducts. Combustion gases leave through a vent or flue. Furnace efficiency is commonly reported as annual fuel utilization efficiency (AFUE), which estimates how much of the fuel's energy becomes useful heat under the rating procedure.</p>
+      <p>An electric air-source heat pump uses a refrigerant circuit, compressor, coils and fans to move heat. In heating mode, the outdoor coil absorbs thermal energy from outside air; the compressor raises the refrigerant's pressure and temperature; and the indoor coil releases heat into the home. A reversing valve changes the refrigerant flow for cooling. The heat pump is not creating all the delivered heat from electricity: it is using electricity to move heat from another source.</p>
+      <div class="hp-intro-note"><strong>Important distinction:</strong> “Heat pump vs gas furnace” usually means an electric heat pump compared with a natural-gas furnace. A gas-fired absorption heat pump is a separate technology; it is not simply another name for a conventional gas furnace. See the terminology section below.</div>
+      <div class="hp-diagram-grid" aria-label="Animated comparison of heat production">
+        <figure class="hp-diagram-card">
+          <h3>Electric air-source heat pump</h3>
+          <p>Moves heat; the refrigeration cycle can reverse.</p>
+          <svg viewBox="0 0 360 214" role="img" aria-labelledby="hpCycleTitle hpCycleDesc">
+            <title id="hpCycleTitle">How an electric heat pump moves heat indoors</title>
+            <desc id="hpCycleDesc">Outdoor air supplies heat to an outdoor coil. A compressor circulates refrigerant to an indoor coil, which releases heat into the house.</desc>
+            <defs><marker id="hpArrowWarm" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#d18a4b" stroke-width="1.3"/></marker><marker id="hpArrowCool" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#5e91a4" stroke-width="1.3"/></marker></defs>
+            <rect x="10" y="12" width="340" height="190" rx="15" fill="#f8fbf6" stroke="#dfe7dc"/>
+            <text x="24" y="33" font-size="10" font-weight="700" fill="#60756a">OUTDOORS</text><text x="267" y="33" font-size="10" font-weight="700" fill="#60756a">INDOORS</text>
+            <rect x="28" y="68" width="78" height="78" rx="10" fill="#dcebe4" stroke="#7ea792"/><path d="M40 82h54M40 91h54M40 100h54M40 109h54M40 118h54M40 127h54" stroke="#5b8a72" stroke-width="2"/><text x="67" y="161" text-anchor="middle" font-size="10" fill="#355d48">Outdoor coil</text>
+            <rect x="137" y="81" width="76" height="51" rx="11" fill="#f6e7d4" stroke="#d9a46b"/><circle cx="175" cy="106" r="15" fill="none" stroke="#b77942" stroke-width="2"/><path d="M175 91v30M160 106h30" stroke="#b77942" stroke-width="2"/><text x="175" y="148" text-anchor="middle" font-size="10" fill="#77522e">Compressor</text>
+            <rect x="252" y="68" width="78" height="78" rx="10" fill="#f8e5d1" stroke="#d9a46b"/><path d="M264 82h54M264 91h54M264 100h54M264 109h54M264 118h54M264 127h54" stroke="#c8894e" stroke-width="2"/><text x="291" y="161" text-anchor="middle" font-size="10" fill="#77522e">Indoor coil</text>
+            <path d="M106 91H134M213 91H250" fill="none" stroke="#d18a4b" stroke-width="3" marker-end="url(#hpArrowWarm)"/><path d="M250 129H215M134 129H108" fill="none" stroke="#5e91a4" stroke-width="3" marker-end="url(#hpArrowCool)"/>
+            <path d="M25 57c12-13 18 13 30 0s18 13 30 0" fill="none" stroke="#5e91a4" stroke-width="2"/><path d="M279 54c12-13 18 13 30 0s18 13 30 0" fill="none" stroke="#d18a4b" stroke-width="2"/>
+            <path d="M108 91H250" fill="none" stroke="#d18a4b" stroke-width="1.5" stroke-dasharray="5 7" class="flow-line"/><circle r="4" fill="#d18a4b"><animateMotion dur="3.4s" repeatCount="indefinite" path="M108 91H250"/></circle>
+            <path d="M250 129H108" fill="none" stroke="#5e91a4" stroke-width="1.5" stroke-dasharray="5 7" class="flow-line"/><circle r="4" fill="#5e91a4"><animateMotion dur="3.8s" repeatCount="indefinite" path="M250 129H108"/></circle>
+            <text x="180" y="187" text-anchor="middle" font-size="10" fill="#52665c">Electricity runs compressor + fans</text>
+          </svg>
+          <figcaption>Heat is collected outside and delivered indoors. Output and efficiency change with outdoor temperature and the specific model.</figcaption>
+        </figure>
+        <figure class="hp-diagram-card">
+          <h3>Natural gas furnace</h3>
+          <p>Burns fuel; heat crosses a heat exchanger.</p>
+          <svg viewBox="0 0 360 214" role="img" aria-labelledby="gasCycleTitle gasCycleDesc">
+            <title id="gasCycleTitle">How a natural gas furnace heats indoor air</title>
+            <desc id="gasCycleDesc">Natural gas enters a burner, combustion heats a heat exchanger, and an electric blower sends warm air through the home while exhaust leaves through a vent.</desc>
+            <defs><marker id="gasArrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#c47c39" stroke-width="1.3"/></marker></defs>
+            <rect x="10" y="12" width="340" height="190" rx="15" fill="#fbf8f2" stroke="#e9dfd2"/>
+            <text x="24" y="33" font-size="10" font-weight="700" fill="#806247">FUEL + COMBUSTION</text><text x="258" y="33" font-size="10" font-weight="700" fill="#806247">HOME AIR</text>
+            <rect x="26" y="82" width="60" height="45" rx="9" fill="#f5e6d1" stroke="#c78e54"/><path d="M55 115c-14-9 1-15 0-25 13 9 17 20 0 25z" fill="#d98741"/><text x="56" y="143" text-anchor="middle" font-size="10" fill="#785632">Burner</text>
+            <rect x="116" y="67" width="90" height="76" rx="10" fill="#ece6db" stroke="#b9a68f"/><path d="M129 81v48m13-48v48m13-48v48m13-48v48m13-48v48" stroke="#b58a5b" stroke-width="3"/><text x="161" y="158" text-anchor="middle" font-size="10" fill="#725b43">Heat exchanger</text>
+            <circle cx="257" cy="104" r="30" fill="#dcebe4" stroke="#79a18b" stroke-width="2"/><circle cx="257" cy="104" r="5" fill="#4f8067"/><path d="M257 99c-17-24-23 0-5 5m10 0c24-17 0-23-5-5m0 10c17 24 23 0 5-5m-10 0c-24 17 0 23 5 5" fill="#91b7a0"/><text x="257" y="148" text-anchor="middle" font-size="10" fill="#426a54">Blower</text>
+            <path d="M86 104H113M206 104H224" stroke="#c47c39" stroke-width="3" marker-end="url(#gasArrow)"/><path d="M287 104H330" stroke="#d18a4b" stroke-width="3" marker-end="url(#gasArrow)"/>
+            <path d="M161 66V43H201" stroke="#8f8b82" stroke-width="2" fill="none"/><path d="M194 39l7 4-7 4" stroke="#8f8b82" fill="none"/><text x="208" y="45" font-size="9" fill="#7b756a">Flue exhaust</text>
+            <path d="M26 72h60" stroke="#c47c39" stroke-width="1.7" stroke-dasharray="5 6" class="flow-line"/><circle r="4" fill="#c47c39"><animateMotion dur="2.2s" repeatCount="indefinite" path="M26 72H86"/></circle>
+            <text x="180" y="187" text-anchor="middle" font-size="10" fill="#6b6256">Fuel combustion + electric blower</text>
+          </svg>
+          <figcaption>Fuel provides the heat, but a typical modern forced-air furnace still needs electricity for its controls, draft inducer, igniter and blower.</figcaption>
+        </figure>
+      </div>
+
+      <h2 id="climate">Climate and cold-weather performance: what happens in a deep cold snap?</h2>
+      <p>Outdoor temperature affects an air-source heat pump's available heating capacity and efficiency. As outdoor air gets colder, many models need to work harder and may deliver less heat. Cold-climate models are specifically designed and tested to maintain useful output at lower temperatures, but performance differs by model. Do not rely on a generic “heat pumps stop working below X degrees” rule.</p>
+      <p>Ask the installer for the manufacturer's heating-capacity and coefficient-of-performance data at the local winter design temperature—not just the mild-weather rating. The design should show how the selected unit meets the home's calculated heat loss, when supplemental heat may operate and what the seasonal energy estimate assumes. A DOE/NREL field validation monitored centrally ducted variable-capacity heat pumps in cold-climate homes, illustrating why measured performance and installation details matter alongside lab ratings.</p>
+      <p>A gas furnace's heat output is not reduced by outdoor air temperature in the same way as an air-source heat pump's capacity curve, although the house loses heat faster as the outdoor temperature drops. The furnace must still be sized for the building's design heat loss, have reliable fuel supply and comply with combustion-air and venting requirements. If natural gas prices, fixed connection charges or electricity prices are unusual in your area, the economic result can differ from a neighbouring region.</p>
+      <div class="hp-callout"><strong>Ask for the design point.</strong> The useful comparison is not “heat pump in winter” versus “furnace in winter” in the abstract. It is the exact heat pump's output and power at your local design temperature compared with the home's heat loss, plus the furnace's rated output and fuel use.</div>
+
+      <h2 id="efficiency">Are heat pumps more efficient than gas furnaces?</h2>
+      <p>A heat pump can deliver more than one unit of heat per unit of electricity because it moves heat rather than generating all of it through resistance heating. Its coefficient of performance (COP) is the ratio of useful heat delivered to electrical energy used at a stated condition. A COP of 3 means 3 kWh of heat delivered for each 1 kWh of electricity consumed at that condition.</p>
+      <p>A gas furnace's AFUE is a percentage of fuel energy converted to useful heat over the rating test. A 95% AFUE furnace delivers about 0.95 units of rated useful heat for each unit of fuel energy input. AFUE and COP are not directly comparable percentages: they use different units and describe different energy pathways. For a fair heat pump vs gas furnace efficiency comparison, convert both to the energy required to deliver the same useful heat, and use seasonal or temperature-specific heat-pump performance rather than a single mild-day COP.</p>
+      <div class="hp-interactive" aria-label="Efficiency units explained">
+        <h3>Read the two efficiency ratings correctly</h3>
+        <div class="hp-diagram-grid">
+          <div class="hp-diagram-card">
+            <h3>Heat pump · COP 3.0 example</h3>
+            <svg viewBox="0 0 300 125" role="img" aria-label="One unit of electricity plus two units of heat from outdoors produces three units of heat indoors">
+              <rect x="8" y="14" width="82" height="78" rx="10" fill="#e3edf1" stroke="#8caebb"/><text x="49" y="43" text-anchor="middle" font-size="13" font-weight="700" fill="#3b687a">1 unit</text><text x="49" y="61" text-anchor="middle" font-size="10" fill="#486675">electricity</text>
+              <text x="103" y="58" font-size="22" fill="#6d8177">+</text>
+              <rect x="125" y="14" width="82" height="78" rx="10" fill="#e8f1e5" stroke="#91b18a"/><text x="166" y="43" text-anchor="middle" font-size="13" font-weight="700" fill="#426b4a">2 units</text><text x="166" y="61" text-anchor="middle" font-size="10" fill="#526c55">outdoor heat</text>
+              <path d="M211 53h25" stroke="#7b9584" stroke-width="2"/><path d="m231 48 6 5-6 5" fill="none" stroke="#7b9584" stroke-width="2"/>
+              <rect x="240" y="14" width="52" height="78" rx="10" fill="#f8e8d8" stroke="#d9a46b"/><text x="266" y="43" text-anchor="middle" font-size="13" font-weight="700" fill="#946332">3</text><text x="266" y="61" text-anchor="middle" font-size="9" fill="#946332">heat</text>
+              <text x="150" y="112" text-anchor="middle" font-size="10" fill="#687771">Illustrative instantaneous COP, not a seasonal promise</text>
+            </svg>
+          </div>
+          <div class="hp-diagram-card">
+            <h3>Gas furnace · 95% AFUE example</h3>
+            <svg viewBox="0 0 300 125" role="img" aria-label="One unit of gas fuel energy produces about 0.95 units of rated useful heat and about 0.05 units of losses">
+              <rect x="8" y="14" width="82" height="78" rx="10" fill="#f4eadb" stroke="#c9a77b"/><text x="49" y="43" text-anchor="middle" font-size="13" font-weight="700" fill="#805b35">1 unit</text><text x="49" y="61" text-anchor="middle" font-size="10" fill="#805b35">gas fuel</text>
+              <path d="M91 53h27" stroke="#7b9584" stroke-width="2"/><path d="m113 48 6 5-6 5" fill="none" stroke="#7b9584" stroke-width="2"/>
+              <rect x="122" y="14" width="111" height="78" rx="10" fill="#e8f1e5" stroke="#91b18a"/><text x="177" y="43" text-anchor="middle" font-size="13" font-weight="700" fill="#426b4a">0.95 unit</text><text x="177" y="61" text-anchor="middle" font-size="10" fill="#526c55">useful heat</text>
+              <rect x="240" y="14" width="52" height="78" rx="10" fill="#f0e8e2" stroke="#c9a99a"/><text x="266" y="43" text-anchor="middle" font-size="13" font-weight="700" fill="#8d5948">0.05</text><text x="266" y="61" text-anchor="middle" font-size="9" fill="#8d5948">loss</text>
+              <text x="150" y="112" text-anchor="middle" font-size="10" fill="#687771">Illustrative AFUE; actual installed performance varies</text>
+            </svg>
+          </div>
+        </div>
+        <p class="hp-calc-note">The examples show why a COP of 3 and an AFUE of 95% cannot be compared by looking at the numbers alone. Tariffs and the amount of useful heat delivered determine operating cost.</p>
+      </div>
+
+      <h2 id="running-cost">Heat pump vs. gas furnace running costs: compare the same useful heat</h2>
+      <p>To compare heat pump vs natural gas heating costs, start with the home's annual useful heating demand. Divide that demand by the heat pump's seasonal COP to estimate electricity use. For a furnace, divide the same heat demand by AFUE to estimate the fuel energy required. Multiply each energy input by the price you actually pay. Use a seasonal COP appropriate to your climate and include the full variable energy tariff where possible.</p>
+      <p>The calculator below is a transparent screening estimate. It does not include fixed utility standing charges, maintenance, equipment purchase and installation, financing, cooling, demand charges or future tariff changes. Enter your own prices and ratings rather than treating the example values as regional averages.</p>
+      <div class="hp-calculator" id="runningCostCalculator">
+        <h3>Annual heating-cost comparison calculator</h3>
+        <p>Enter the same annual useful heat demand for both systems. Use your own currency symbol and the energy prices from your bills.</p>
+        <div class="hp-calc-fields">
+          <div class="hp-field"><label for="hpCurrency">Currency symbol</label><input id="hpCurrency" type="text" maxlength="4" value="$" aria-label="Currency symbol"><small>For example $, £, €, C$ or A$.</small></div>
+          <div class="hp-field"><label for="hpDemand">Annual useful heat demand (kWh of heat)</label><input id="hpDemand" type="number" min="1" step="100" value="20000"><small>Use an estimate from a bill analysis or heat-loss model.</small></div>
+          <div class="hp-field"><label for="hpElecRate">Electricity price per kWh</label><input id="hpElecRate" type="number" min="0" step="0.001" value="0.18"><small>Include variable delivery charges and taxes if they apply.</small></div>
+          <div class="hp-field"><label for="hpGasRate">Gas price per kWh of fuel energy</label><input id="hpGasRate" type="number" min="0" step="0.001" value="0.052"><small>Convert your bill's fuel unit to kWh; 1 therm is about 29.3 kWh. For m³, use the bill's conversion factor.</small></div>
+          <div class="hp-field"><label for="hpCOP">Heat pump seasonal COP</label><input id="hpCOP" type="number" min="0.5" max="8" step="0.1" value="2.8"><small>Use a seasonal value for your climate, not only a mild-weather rating.</small></div>
+          <div class="hp-field"><label for="hpAFUE">Gas furnace AFUE (%)</label><input id="hpAFUE" type="number" min="1" max="100" step="0.5" value="95"><small>Check the furnace nameplate or product documentation.</small></div>
+        </div>
+        <div class="hp-calc-results" aria-live="polite">
+          <div class="hp-result"><span>Heat pump annual energy cost</span><strong id="hpCostHeatPump">—</strong><p id="hpUseHeatPump">Electricity use: —</p></div>
+          <div class="hp-result"><span>Gas furnace annual energy cost</span><strong id="hpCostFurnace">—</strong><p id="hpUseFurnace">Gas input: —</p></div>
+          <div class="hp-result"><span>Estimated annual difference</span><strong id="hpCostDifference">—</strong><p id="hpCostWinner">Enter valid bill rates to compare.</p></div>
+        </div>
+        <p class="hp-calc-note" id="hpBreakEven">The calculator also estimates the heat-pump seasonal COP at which the two energy bills would be equal under the entered rates. It is an energy-cost estimate, not a full ownership-cost forecast.</p>
+      </div>
+      <div class="guide-table-wrap">
+        <table class="guide-table"><thead><tr><th>Input to check</th><th>Why it changes the answer</th></tr></thead><tbody>
+          <tr><td>Electricity tariff</td><td>Peak, time-of-use or tiered rates can materially change heat-pump running cost.</td></tr>
+          <tr><td>Natural gas tariff</td><td>Fuel price, delivery charges and fixed connection costs vary by location.</td></tr>
+          <tr><td>Seasonal heat-pump COP</td><td>Cold-weather performance, defrost cycles and backup heat affect annual electricity use.</td></tr>
+          <tr><td>Furnace AFUE and condition</td><td>A new condensing furnace and an older furnace are different baselines.</td></tr>
+          <tr><td>Cooling requirement</td><td>A heat pump can often provide cooling too; a furnace generally needs a separate air conditioner.</td></tr>
+        </tbody></table>
+      </div>
+
+      <h2 id="outages">Deep cold and grid outages: heat pump vs. gas furnace resilience</h2>
+      <p>This is where a common assumption needs correcting: a typical modern gas furnace is not automatically independent of the electric grid. Although natural gas supplies the heat, a modern forced-air furnace usually needs electricity for its control board, draft inducer, ignition system and air-moving blower. If grid power fails, the furnace normally stops even when gas service remains available. Some older standing-pilot, millivolt or gravity systems may behave differently, so verify the exact appliance manual.</p>
+      <p>An electric heat pump also stops without electricity. Its compressor, outdoor fan, indoor blower, controls and, when fitted, electric resistance backup all draw power. In a deep cold snap, the home may need more heat at the same time that the heat pump is working harder and backup heat could increase the electrical load. A heat pump therefore generally asks more of a backup power system than a basic gas furnace circuit, but the exact difference depends on equipment, starting current, auxiliary heat settings and the loads being backed up.</p>
+      <p>With a suitably designed backup supply, either system may be kept operating. A generator or battery must be sized for the actual running and starting loads, and the connection must use an electrician-installed transfer switch or approved interlock. Never connect a generator by backfeeding a wall outlet. Portable generators must be operated outdoors, away from doors, windows and vents, because carbon monoxide can be fatal.</p>
+      <div class="hp-interactive" id="outageDemo">
+        <h3>Try the grid-outage scenario</h3>
+        <p>Switch the power state to see what happens to a typical modern forced-air furnace and an electric heat pump. This is an explanatory illustration, not a generator-sizing tool.</p>
+        <div class="hp-controls" role="group" aria-label="Choose power scenario">
+          <button type="button" data-power-mode="grid" aria-pressed="true">Grid available</button>
+          <button type="button" data-power-mode="outage" aria-pressed="false">Grid outage</button>
+          <button type="button" data-power-mode="backup" aria-pressed="false">Approved backup supply</button>
+        </div>
+        <svg id="outageSvg" class="hp-outage-visual mode-grid" viewBox="0 0 760 286" role="img" aria-labelledby="outageTitle outageDesc">
+          <title id="outageTitle">Grid supply to a heat pump and gas furnace</title>
+          <desc id="outageDesc">An electrical utility connection branches to a heat pump and a gas furnace. Both typical modern systems need electricity to distribute heat; the gas furnace also receives natural gas.</desc>
+          <rect x="10" y="10" width="740" height="266" rx="14" fill="#fbfcf9" stroke="#dfe4dc"/>
+          <g fill="none" stroke="#6b8c78" stroke-width="4" stroke-linecap="round"><path class="grid-flow" d="M106 111H234V75H337"/><path class="grid-flow" d="M234 111V208H337"/></g>
+          <g fill="#dfeae0" stroke="#73937d" stroke-width="2"><path d="M80 63v100m-27-73h54m-48-17 42 17m-42 0 42-17m-29 73 29-73m-29 73 29-73" stroke-linejoin="round"/><path d="M65 164h30"/></g>
+          <text x="80" y="190" text-anchor="middle" font-size="12" fill="#476250" font-weight="700">Utility grid</text>
+          <rect x="337" y="42" width="170" height="70" rx="11" fill="#e6f0e8" stroke="#7ca28a" stroke-width="2" class="hp-load"/>
+          <text x="422" y="69" text-anchor="middle" font-size="14" font-weight="700" fill="#315c45">Electric heat pump</text><text x="422" y="88" text-anchor="middle" font-size="11" fill="#526d5b">Compressor + fans</text>
+          <rect x="337" y="173" width="170" height="70" rx="11" fill="#f8ecde" stroke="#c99a68" stroke-width="2" class="furnace-load"/>
+          <text x="422" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#855d34">Gas furnace</text><text x="422" y="219" text-anchor="middle" font-size="11" fill="#80694f">Controls + inducer + blower</text>
+          <path d="M507 77H598" stroke="#d18a4b" stroke-width="3" fill="none"/><path d="m590 70 9 7-9 7" fill="none" stroke="#d18a4b" stroke-width="2"/>
+          <path d="M507 208H598" stroke="#d18a4b" stroke-width="3" fill="none"/><path d="m590 201 9 7-9 7" fill="none" stroke="#d18a4b" stroke-width="2"/>
+          <g fill="#f3e4d2" stroke="#c99a68" stroke-width="2"><path d="M619 78l42-31 42 31v50h-84z"/><rect x="650" y="98" width="22" height="30" rx="3" fill="#fff"/></g>
+          <text x="661" y="147" text-anchor="middle" font-size="11" fill="#6c5a45">Home</text>
+          <g class="backup-route" fill="none" stroke="#bd824b" stroke-width="4" stroke-dasharray="7 6"><path d="M155 226H234V208H337"/><path d="M234 75H337"/></g>
+          <rect x="66" y="214" width="90" height="43" rx="8" fill="#fbefe3" stroke="#d2a477"/><text x="111" y="232" text-anchor="middle" font-size="10" fill="#7d5937" font-weight="700">Backup</text><text x="111" y="245" text-anchor="middle" font-size="9" fill="#7d5937">power source</text>
+          <g class="power-off"><path d="M215 91l24 24m0-24-24 24" stroke="#b04e42" stroke-width="6" stroke-linecap="round"/><path d="M215 188l24 24m0-24-24 24" stroke="#b04e42" stroke-width="6" stroke-linecap="round"/><text x="274" y="151" text-anchor="middle" font-size="12" font-weight="700" fill="#a44b3e">No grid power</text></g>
+          <circle class="hp-load" cx="337" cy="77" r="5" fill="#75a18a"/><circle class="furnace-load" cx="337" cy="208" r="5" fill="#c9965e"/>
+        </svg>
+        <p class="hp-status" id="outageStatus" aria-live="polite">Grid available: both systems can receive electrical power. The heat pump's compressor and fans usually create a larger electrical load than a typical furnace's controls and blower, but exact equipment data matters.</p>
+        <p class="hp-calc-note">Safety: use an approved, professionally installed transfer arrangement. CPSC says portable generators must be kept outdoors and away from openings; install working carbon-monoxide alarms. See the <a href="https://www.cpsc.gov/Safety-Education/Safety-Guides/Carbon-Monoxide-Home/Generators-and-Engine-Driven-Tools" target="_blank" rel="noopener noreferrer">CPSC generator safety guidance</a>.</p>
+      </div>
+      <h3>What an installer should document before an outage plan is chosen</h3>
+      <ul>
+        <li>Equipment nameplate: rated voltage, running current, maximum overcurrent protection and manufacturer starting requirements.</li>
+        <li>Whether the heat pump uses electric resistance backup and how that load is controlled during an outage.</li>
+        <li>Furnace blower, inducer, ignition and control loads; a gas connection alone does not keep a typical modern furnace operating.</li>
+        <li>Generator or battery continuous output, surge capacity, runtime, fuel availability and the other household loads sharing it.</li>
+        <li>Approved transfer equipment, grounding, neutral arrangement and local electrical-code requirements.</li>
+      </ul>
+
+      <h2 id="climate-impact">Methane leaks and climate impact: compare the whole energy pathway</h2>
+      <p>At the house, a gas furnace releases carbon dioxide from fuel combustion and can also produce nitrogen oxides and other combustion pollutants. But the climate impact of natural gas does not begin at the burner. Methane can be emitted during production, gathering, processing, transmission, storage and distribution. Methane is a potent greenhouse gas, so leakage and venting along the supply chain should be included in a full comparison—not ignored because the furnace burns gas efficiently at the property.</p>
+      <p>A heat pump has no on-site combustion when it operates, but its electricity has an emissions footprint that depends on how the local grid generates power and when electricity is used. The equipment also contains refrigerant; leakage, the refrigerant's global-warming potential and end-of-life handling matter. The climate result therefore depends on the heat pump's seasonal COP, grid emissions, refrigerant and leakage assumptions, and the gas supply chain being compared.</p>
+      <p>Recent research reinforces why a single universal verdict is misleading. A 2025 regional analysis of heat pumps versus natural-gas furnaces found that the COP threshold for reducing greenhouse-gas emissions varies by U.S. grid region. The IEA also describes methane emissions across upstream and downstream fossil-fuel operations. For an honest customer explanation, use a matched lifecycle boundary and local grid/fuel data. Do not claim that every heat pump is automatically lower-carbon in every grid, or that methane leakage can be ignored.</p>
+      <div class="hp-diagram-card" style="margin:20px 0 26px">
+        <h3>Where emissions enter the comparison</h3>
+        <p>Two energy pathways, with different sources of emissions and different ways to reduce them.</p>
+        <svg viewBox="0 0 700 250" role="img" aria-labelledby="emissionsTitle emissionsDesc">
+          <title id="emissionsTitle">Natural gas supply-chain and electricity pathways</title>
+          <desc id="emissionsDesc">Methane can escape along the natural gas supply chain before fuel reaches a furnace. Electricity generation creates grid emissions before power reaches a heat pump, and refrigerant leakage is a separate heat pump consideration.</desc>
+          <rect x="8" y="10" width="684" height="230" rx="13" fill="#fbfcf9" stroke="#dfe4dc"/>
+          <text x="25" y="34" font-size="12" font-weight="700" fill="#805d3c">NATURAL GAS → FURNACE</text>
+          <g fill="#f4e8d8" stroke="#c59a6a" stroke-width="1.5"><rect x="24" y="55" width="106" height="45" rx="8"/><rect x="161" y="55" width="106" height="45" rx="8"/><rect x="298" y="55" width="106" height="45" rx="8"/><rect x="435" y="55" width="106" height="45" rx="8"/><rect x="572" y="55" width="96" height="45" rx="8"/></g>
+          <g fill="#765a3c" font-size="10" text-anchor="middle"><text x="77" y="82">Production</text><text x="214" y="82">Processing</text><text x="351" y="82">Transmission</text><text x="488" y="82">Distribution</text><text x="620" y="82">Furnace</text></g>
+          <g stroke="#b47b47" stroke-width="2" fill="none"><path d="M130 77h29m-5-5 5 5-5 5M267 77h29m-5-5 5 5-5 5M404 77h29m-5-5 5 5-5 5M541 77h29m-5-5 5 5-5 5"/></g>
+          <g fill="#c85f4b"><circle cx="139" cy="49" r="4"/><circle cx="277" cy="49" r="4"/><circle cx="414" cy="49" r="4"/><circle cx="551" cy="49" r="4"/></g>
+          <g stroke="#c85f4b" stroke-width="1.6" stroke-dasharray="3 4" fill="none"><path d="M139 48v-13m138 13V35m137 13V35m137 13V35"/></g>
+          <text x="25" y="119" font-size="10" fill="#a25443">Methane venting/leaks may occur at multiple supply-chain stages</text>
+          <path d="M25 137H668" stroke="#dfe4dc" stroke-width="1"/>
+          <text x="25" y="160" font-size="12" font-weight="700" fill="#426d7b">GRID ELECTRICITY → HEAT PUMP</text>
+          <g fill="#e2edf0" stroke="#84aab6" stroke-width="1.5"><rect x="24" y="178" width="170" height="42" rx="8"/><rect x="266" y="178" width="160" height="42" rx="8"/><rect x="500" y="178" width="168" height="42" rx="8"/></g>
+          <g fill="#426d7b" font-size="11" text-anchor="middle"><text x="109" y="203">Power generation</text><text x="346" y="203">Electricity grid</text><text x="584" y="203">Heat pump</text></g>
+          <g stroke="#6b98a6" stroke-width="2" fill="none"><path d="M194 199h67m-6-5 6 5-6 5M426 199h67m-6-5 6 5-6 5"/></g>
+          <circle class="methane-dot" cx="584" cy="171" r="4" fill="#c85f4b"/><path d="M584 171v-10" stroke="#c85f4b" stroke-dasharray="2 3"/><text x="668" y="161" text-anchor="end" font-size="9" fill="#a25443">Refrigerant leakage</text>
+        </svg>
+        <div class="hp-legend"><span><i style="background:#c85f4b"></i>Potential methane/refrigerant releases</span><span><i style="background:#84aab6"></i>Electricity pathway</span><span><i style="background:#c59a6a"></i>Natural-gas pathway</span></div>
+        <figcaption>Conceptual map only; it does not quantify emissions. Actual lifecycle results depend on local supply chains, grid mix, operating hours, refrigerant and the accounting boundary.</figcaption>
+      </div>
+      <div class="hp-callout"><strong>For an honest customer comparison:</strong> ask whether the study includes upstream methane, gas combustion, grid generation, refrigerant leakage and the same time horizon for both systems. “At the appliance” and “whole lifecycle” are different comparisons.</div>
+
+      <h2 id="terminology">Gas heat pump, gas pack and central heat pump: terms that are easy to confuse</h2>
+      <p>Some search phrases mix different technologies. A “gas heat pump” can refer to an absorption heat pump driven by a heat source such as natural gas. A conventional gas furnace is a combustion appliance; it is not an absorption heat pump. A “gas pack” usually means a packaged gas/electric HVAC unit that combines a gas furnace and an electric air conditioner in one outdoor cabinet. A packaged heat pump uses a heat pump for heating and cooling, while a packaged dual-fuel unit combines a heat pump with a gas furnace.</p>
+      <div class="hp-interactive" id="systemTypeDemo">
+        <h3>Identify the system being discussed</h3>
+        <p>Select a configuration to see what equipment it actually contains.</p>
+        <div class="hp-type-switch" role="group" aria-label="Select HVAC system type">
+          <button type="button" data-system-type="gaspack" aria-pressed="true">Gas pack</button>
+          <button type="button" data-system-type="packhp" aria-pressed="false">Packaged heat pump</button>
+          <button type="button" data-system-type="dualfuel" aria-pressed="false">Dual fuel</button>
+          <button type="button" data-system-type="absorption" aria-pressed="false">Gas-fired heat pump</button>
+        </div>
+        <div class="hp-type-panel">
+          <svg id="systemTypeSvg" viewBox="0 0 150 130" role="img" aria-label="Packaged HVAC equipment cabinet diagram">
+            <rect x="24" y="14" width="102" height="100" rx="12" fill="#e8eee7" stroke="#82a18a" stroke-width="2"/><circle cx="75" cy="53" r="23" fill="#fff" stroke="#82a18a" stroke-width="2"/><path d="M75 32c-19 5-8 18 0 21 8-3 19-16 0-21zm21 21c-5-19-18-8-21 0 3 8 16 19 21 0zm-21 21c19-5 8-18 0-21-8 3-19 16 0 21zm-21-21c5 19 18 8 21 0-3-8-16-19-21 0z" fill="#9ab9a0"/><rect x="43" y="85" width="64" height="16" rx="4" fill="#f4e2ce" stroke="#ca9a68"/><text x="75" y="96" font-size="9" text-anchor="middle" fill="#805d3c">GAS HEAT</text></svg>
+          <p id="systemTypeDescription" aria-live="polite"><strong>Gas pack:</strong> one outdoor cabinet combines a gas furnace for heating with an electric air-conditioning system for cooling. It is not an all-electric heat pump.</p>
+        </div>
+      </div>
+      <h3>Gas heat pump vs. gas furnace</h3>
+      <p>A gas-fired absorption heat pump uses a thermal energy source—often natural gas—to drive an absorption refrigeration cycle rather than relying on the same electrically driven compressor arrangement found in a standard residential heat pump. It is a distinct product category with different equipment, maintenance and performance considerations. Do not use “gas heat pump” as a synonym for “gas furnace” in a quote or product specification.</p>
+      <h3>Gas pack vs. heat pump</h3>
+      <p>A gas pack is a system layout and fuel configuration: gas heating plus electric cooling in one packaged cabinet. A packaged heat pump uses electric heat-pump operation for both heating and cooling. A dual-fuel packaged system contains both a heat pump and a furnace and switches between them under its control strategy. Confirm the exact model and configuration rather than relying on a salesperson's shorthand.</p>
+      <h3>Central heat pump vs. furnace</h3>
+      <p>A central heat pump can use a home's duct system to deliver heating and cooling from one centrally located outdoor/indoor equipment arrangement. A central furnace uses combustion to provide heating, usually with a separate central air conditioner for cooling. The existing ducts may be reusable for either option only if their size, leakage, insulation and airflow are appropriate for the selected equipment.</p>
+
+      <h2 id="decision">Heat pump vs. furnace: which one is better for your home?</h2>
+      <p>There is no universal winner. A heat pump may be a strong choice when its cold-weather capacity covers the design load, electricity prices are favourable, cooling is also needed and the home's electrical service and ducts can support the equipment. A gas furnace may remain practical where gas service already exists, the local electricity-to-gas price ratio favours combustion heat, or an existing system and duct layout make replacement simpler. A dual-fuel system may suit homes where a heat pump handles milder weather and a furnace covers selected colder or higher-cost conditions.</p>
+      <ul>
+        <li>Get a room-by-room or otherwise appropriate heat-loss calculation; do not size from floor area alone.</li>
+        <li>Compare exact equipment model numbers, capacity and efficiency at the local winter design temperature.</li>
+        <li>Use your actual electricity and gas tariffs, including fixed charges that could change if a gas connection is removed.</li>
+        <li>Ask whether the home needs cooling and whether one system can replace more than one existing appliance.</li>
+        <li>Inspect ductwork, return-air pathways, electrical service, venting and combustion-air needs.</li>
+        <li>Set out the backup-heat and power-outage plan before choosing the system.</li>
+        <li>Compare maintenance, refrigerant, warranties, local service availability, noise and expected equipment life.</li>
+      </ul>
+      <div class="check-panel">
+        <h3>Questions to put to both installers</h3>
+        <ul>
+          <li>What is the calculated design heat loss and what outdoor temperature was used?</li>
+          <li>What heat-pump capacity and COP are available at that temperature?</li>
+          <li>When does backup heat operate, and how much electricity does it draw?</li>
+          <li>What is the estimated annual energy use using my tariffs?</li>
+          <li>What duct, electrical, fuel, flue, condensate or control changes are included in the quote?</li>
+          <li>How will the system operate during a prolonged power outage?</li>
+          <li>What commissioning measurements and final documentation will I receive?</li>
+        </ul>
+      </div>
+      <p>For further planning, see our <a href="/guides/heat-pump-installation-cost">heat pump installation cost guide</a> and our <a href="/guides/ducted-vs-ductless-hvac">ducted vs. ductless heating and cooling comparison</a>.</p>
+
+      <h2 id="faqs">Heat pump vs. gas furnace: frequently asked questions</h2>
+      <div class="hp-faq">
+        <details><summary>Are heat pumps more efficient than gas furnaces?</summary><p>In terms of useful heat per unit of purchased energy, a heat pump can deliver more heat than the electrical energy it consumes because it transfers heat from outdoors. A gas furnace converts fuel energy to heat and is rated by AFUE. COP and AFUE are different measures, so compare energy and cost for the same useful heat demand using seasonal heat-pump performance and local tariffs.</p></details>
+        <details><summary>Heat pump vs. gas furnace: which one is better?</summary><p>The better option depends on local climate, the heat pump's low-temperature capacity, electricity and gas prices, existing ducts, electrical service, cooling needs, backup heat and outage planning. Get comparable designs for the same calculated building load rather than choosing from a generic ranking.</p></details>
+        <details><summary>Does a gas furnace work when the grid goes down in a deep cold snap?</summary><p>A typical modern forced-air gas furnace does not run during a power outage without backup electricity. The blower, draft inducer, ignition and controls generally need electrical power even though gas supplies the heat. Some older standing-pilot or gravity systems differ; check the appliance manual. A correctly sized and safely connected backup supply may keep a furnace operating.</p></details>
+        <details><summary>Can a heat pump keep heating during a power outage?</summary><p>Not without electricity. The compressor, fans, controls and any electric backup heat require power. A battery or generator may support it only if the backup system is designed for the actual starting and running loads, including any auxiliary resistance heat. Use an approved transfer arrangement and a qualified electrician.</p></details>
+        <details><summary>Are heat pumps better for the climate once methane leaks in the gas pipeline system are counted?</summary><p>Methane leakage from natural-gas production and delivery should be included in a lifecycle gas comparison, along with furnace combustion. For a heat pump, include grid-generation emissions and refrigerant leakage. The result varies by region, seasonal COP, electricity generation mix, gas supply chain and accounting assumptions; neither technology has a universal climate result independent of those inputs.</p></details>
+        <details><summary>Is a gas heat pump the same thing as a gas furnace?</summary><p>No. A gas-fired absorption heat pump is a distinct technology that uses a heat source such as natural gas to drive an absorption cycle. A conventional gas furnace burns fuel in a burner and transfers the resulting heat through a heat exchanger. Confirm the manufacturer's exact product type.</p></details>
+        <details><summary>What is the difference between a gas pack and a heat pump?</summary><p>A gas pack typically combines a gas furnace and electric air conditioner in one outdoor packaged cabinet. A packaged heat pump uses heat-pump technology for both heating and cooling. A dual-fuel package contains a heat pump and a gas furnace. Ask for the model number and equipment configuration.</p></details>
+        <details><summary>Is a central heat pump better than a central furnace?</summary><p>A central heat pump can provide both heating and cooling through ducts, while a central furnace provides combustion heat and generally needs separate cooling equipment. The right choice depends on the home's load, duct condition, climate, utility rates, electrical service and installation scope.</p></details>
+        <details><summary>What does heat pump vs. natural gas actually compare?</summary><p>It usually means comparing an electric heat pump with a natural-gas heating appliance, commonly a gas furnace. Make sure the quote identifies whether the gas option is a furnace, a gas pack, a dual-fuel system or a gas-fired absorption heat pump because these are not interchangeable configurations.</p></details>
+      </div>
+
+      <h2>Further reading and source notes</h2>
+      <ul class="source-list">
+        <li><a href="https://www.energy.gov/articles/pump-your-savings-heat-pumps" target="_blank" rel="noopener noreferrer">U.S. Department of Energy: Heat pumps</a> — the heat-transfer principle and homeowner overview.</li>
+        <li><a href="https://heatpumpdata.energy.gov/node/84176" target="_blank" rel="noopener noreferrer">NREL / DOE: Field validation of air-source heat pumps for cold climates, 2021–2023</a> — measured cold-weather performance in centrally ducted homes.</li>
+        <li><a href="https://www.energy.gov/sites/default/files/2024-05/femp-electrification-decision-tool.pdf" target="_blank" rel="noopener noreferrer">U.S. DOE FEMP: Quantitative considerations for building electrification</a> — comparing AFUE, COP and energy inputs on a common basis.</li>
+        <li><a href="https://www.iea.org/reports/global-methane-tracker-2025/understanding-methane-emissions" target="_blank" rel="noopener noreferrer">International Energy Agency: Understanding methane emissions</a> — methane sources across fossil-fuel operations.</li>
+        <li><a href="https://www.sciencedirect.com/science/article/pii/S2352710225026919" target="_blank" rel="noopener noreferrer">McCrary et al. (2025): Environmental impacts of building electrification</a> — regional heat-pump versus gas-furnace emissions analysis.</li>
+        <li><a href="https://www.epa.gov/burnwise/heat-pumps" target="_blank" rel="noopener noreferrer">U.S. EPA: Heat pumps</a> — includes a description of gas-fired absorption heat pumps.</li>
+        <li><a href="https://www.energy.gov/cmei/buildings/articles/gas-fired-absorption-heat-pump" target="_blank" rel="noopener noreferrer">U.S. Department of Energy: Gas-fired absorption heat pump project</a> — an example of the separate absorption technology.</li>
+        <li><a href="https://www.trane.com/residential/en/resources/glossary/what-is-an-all-in-one-or-a-packaged-system/" target="_blank" rel="noopener noreferrer">Trane: Packaged HVAC systems</a> — packaged gas/electric, heat-pump and dual-fuel configurations.</li>
+        <li><a href="https://www.cpsc.gov/Safety-Education/Safety-Guides/Carbon-Monoxide-Home/Generators-and-Engine-Driven-Tools" target="_blank" rel="noopener noreferrer">U.S. Consumer Product Safety Commission: Generator and carbon-monoxide safety</a>.</li>
+        <li><a href="https://www.osha.gov/sites/default/files/publications/OSHA3286.pdf" target="_blank" rel="noopener noreferrer">OSHA: Using portable generators safely</a> — transfer-switch and backfeed hazards.</li>
+      </ul>
+      <p class="editorial-scope">Editorial scope: This is a general educational comparison, not a property-specific heat-loss calculation, product test, outage guarantee or lifecycle assessment for a particular utility region. Ratings, electricity tariffs, natural-gas prices, methane leakage estimates and grid emissions vary. Verify local requirements and the exact equipment documentation before making a purchase.</p>
+      <div class="article-callout"><h3>Make the comparison local.</h3><p>Ask each installer to show the same design heat load, model-specific cold-weather performance, annual energy estimate, backup plan and complete installation scope. That is more useful than a universal “heat pump vs furnace” winner.</p></div>
+    </article>
+    <aside class="sidebar-stack" aria-label="Related information">
+      <div class="side-card tinted"><span class="side-icon"><svg viewBox="0 0 24 24"><use href="#i-calculator"/></svg></span><h2>Compare your energy bills</h2><p>Use the calculator in this guide with your actual electricity and gas prices. It estimates energy cost for the same useful heating demand.</p><a class="text-link" href="#running-cost">Open the cost calculator <svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></div>
+      <div class="side-card"><span class="side-icon"><svg viewBox="0 0 24 24"><use href="#i-shield"/></svg></span><h3>Plan for outages</h3><p>Neither a typical modern heat pump nor a typical forced-air gas furnace is independent of electricity. Check the actual equipment loads and safe backup arrangement.</p><a class="text-link" href="#outages">See outage scenarios <svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></div>
+      <div class="side-card"><span class="side-icon"><svg viewBox="0 0 24 24"><use href="#i-wind"/></svg></span><h3>Compare air delivery</h3><p>Existing ducts or a ductless layout can change the scope and comfort of a heat-pump project.</p><a class="text-link" href="/guides/ducted-vs-ductless-hvac">Ducted vs. ductless <svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></div>
+      <div class="side-card"><span class="side-icon"><svg viewBox="0 0 24 24"><use href="#i-message"/></svg></span><h3>Send feedback</h3><p>Share a correction or suggest a future comparison.</p><a class="text-link" href="/contact">Contact the site <svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></div>
+    </aside>
+  </div>
+</section>
+</main>
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
@@ -738,15 +1104,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if (themeToggle && themeIcon) {
         let savedTheme = null;
         try { savedTheme = localStorage.getItem('heu-theme'); } catch (_) { /* Storage may be unavailable. */ }
-        const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const applyTheme = theme => {
+          const applyTheme = theme => {
           document.documentElement.dataset.theme = theme;
           const dark = theme === 'dark';
           themeIcon.setAttribute('href', dark ? '#i-sun-small' : '#i-moon');
           themeToggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
           themeToggle.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
         };
-        applyTheme(savedTheme || (systemDark ? 'dark' : 'light'));
+        applyTheme(savedTheme || 'light');
         themeToggle.addEventListener('click', () => {
           const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
           applyTheme(next);
@@ -785,5 +1150,101 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }
     })();
   </script>
+
+<script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+
+  // Operating-cost comparison: energy input for equal useful heat.
+  const costIds = ['hpCurrency','hpDemand','hpElecRate','hpGasRate','hpCOP','hpAFUE'];
+  const costNodes = costIds.map(byId);
+  const costOut = {
+    hp: byId('hpCostHeatPump'), gas: byId('hpCostFurnace'), diff: byId('hpCostDifference'),
+    hpUse: byId('hpUseHeatPump'), gasUse: byId('hpUseFurnace'), winner: byId('hpCostWinner'), breakEven: byId('hpBreakEven')
+  };
+  const money = (symbol, amount) => `${symbol}${Number(amount).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:2})}`;
+  const updateCosts = () => {
+    const symbol = (byId('hpCurrency')?.value || '$').trim().slice(0,4) || '$';
+    const demand = Number(byId('hpDemand')?.value);
+    const electricRate = Number(byId('hpElecRate')?.value);
+    const gasRate = Number(byId('hpGasRate')?.value);
+    const cop = Number(byId('hpCOP')?.value);
+    const afuePct = Number(byId('hpAFUE')?.value);
+    const valid = Number.isFinite(demand) && demand > 0 && Number.isFinite(electricRate) && electricRate >= 0 && Number.isFinite(gasRate) && gasRate >= 0 && Number.isFinite(cop) && cop >= .5 && cop <= 8 && Number.isFinite(afuePct) && afuePct > 0 && afuePct <= 100;
+    if (!valid) {
+      costOut.hp.textContent = costOut.gas.textContent = costOut.diff.textContent = 'Check inputs';
+      costOut.hpUse.textContent = costOut.gasUse.textContent = 'Enter positive, valid values.';
+      costOut.winner.textContent = 'COP: 0.5–8; AFUE: above 0–100.';
+      costOut.breakEven.textContent = 'Enter a valid annual heat demand, tariffs, seasonal COP and AFUE to calculate a comparison.';
+      return;
+    }
+    const afue = afuePct / 100;
+    const hpKwh = demand / cop;
+    const gasKwh = demand / afue;
+    const hpCost = hpKwh * electricRate;
+    const gasCost = gasKwh * gasRate;
+    const diff = Math.abs(hpCost - gasCost);
+    costOut.hp.textContent = money(symbol, hpCost);
+    costOut.gas.textContent = money(symbol, gasCost);
+    costOut.diff.textContent = money(symbol, diff);
+    costOut.hpUse.textContent = `Electricity use: ${hpKwh.toLocaleString(undefined,{maximumFractionDigits:0})} kWh/year`;
+    costOut.gasUse.textContent = `Gas energy input: ${gasKwh.toLocaleString(undefined,{maximumFractionDigits:0})} kWh/year`;
+    costOut.winner.textContent = hpCost < gasCost ? 'Heat pump has the lower estimated energy bill.' : gasCost < hpCost ? 'Gas furnace has the lower estimated energy bill.' : 'The estimated energy bills are equal.';
+    const breakEvenCOP = gasRate > 0 ? (electricRate * afue) / gasRate : null;
+    costOut.breakEven.textContent = breakEvenCOP && Number.isFinite(breakEvenCOP)
+      ? `At these entered tariffs and ${afuePct}% AFUE, the estimated break-even seasonal COP is ${breakEvenCOP.toFixed(2)}. This excludes fixed charges, maintenance, installation, financing, cooling, refrigerant leakage and future price changes.`
+      : 'With a zero gas-energy price, a finite break-even COP cannot be calculated. This tool estimates energy bills only, not total ownership cost.';
+  };
+  costNodes.forEach(node => node?.addEventListener('input', updateCosts));
+  updateCosts();
+
+  // Power-outage visual states are explanatory, not an electrical design tool.
+  const outageSvg = byId('outageSvg');
+  const outageStatus = byId('outageStatus');
+  const modeCopy = {
+    grid: 'Grid available: both systems can receive electrical power. The heat pump’s compressor and fans usually create a larger electrical load than a typical furnace’s controls and blower, but exact equipment data matters.',
+    outage: 'Grid outage: a typical modern heat pump stops because its compressor, fans and controls need electricity. A typical modern forced-air gas furnace also stops because its blower, inducer, ignition and controls need electricity—even if gas is still flowing.',
+    backup: 'Approved backup supply: either system may run only if the battery/generator, transfer equipment and circuits can support its actual starting and running loads. A heat pump with resistance backup can require substantially more capacity. Have the equipment and transfer arrangement assessed by qualified professionals.'
+  };
+  document.querySelectorAll('[data-power-mode]').forEach(button => {
+    button.addEventListener('click', () => {
+      const mode = button.dataset.powerMode;
+      document.querySelectorAll('[data-power-mode]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      outageSvg?.classList.remove('mode-grid','mode-outage','mode-backup');
+      outageSvg?.classList.add(`mode-${mode}`);
+      if (outageStatus) outageStatus.textContent = modeCopy[mode];
+    });
+  });
+
+  // HVAC terminology explorer.
+  const typeText = {
+    gaspack: '<strong>Gas pack:</strong> one outdoor cabinet combines a gas furnace for heating with an electric air-conditioning system for cooling. It is not an all-electric heat pump.',
+    packhp: '<strong>Packaged heat pump:</strong> one outdoor cabinet contains a heat pump that provides both heating and cooling. It does not use a gas furnace as its normal heating source.',
+    dualfuel: '<strong>Dual-fuel system:</strong> contains both an electric heat pump and a gas furnace. Its controls choose the operating mode based on the configured changeover logic and local design.',
+    absorption: '<strong>Gas-fired absorption heat pump:</strong> uses heat—often from natural gas—to drive an absorption refrigeration cycle. This is a distinct technology, not a conventional gas furnace.'
+  };
+  const typeSvg = byId('systemTypeSvg');
+  const typeDescription = byId('systemTypeDescription');
+  const typeDrawings = {
+    gaspack: '<rect x="24" y="14" width="102" height="100" rx="12" fill="#e8eee7" stroke="#82a18a" stroke-width="2"/><circle cx="75" cy="53" r="23" fill="#fff" stroke="#82a18a" stroke-width="2"/><path d="M75 32c-19 5-8 18 0 21 8-3 19-16 0-21zm21 21c-5-19-18-8-21 0 3 8 16 19 21 0zm-21 21c19-5 8-18 0-21-8 3-19 16 0 21zm-21-21c5 19 18 8 21 0-3-8-16-19-21 0z" fill="#9ab9a0"/><rect x="43" y="85" width="64" height="16" rx="4" fill="#f4e2ce" stroke="#ca9a68"/><text x="75" y="96" font-size="9" text-anchor="middle" fill="#805d3c">GAS HEAT</text>',
+    packhp: '<rect x="24" y="14" width="102" height="100" rx="12" fill="#e8eee7" stroke="#82a18a" stroke-width="2"/><circle cx="75" cy="53" r="23" fill="#fff" stroke="#82a18a" stroke-width="2"/><path d="M75 32c-19 5-8 18 0 21 8-3 19-16 0-21zm21 21c-5-19-18-8-21 0 3 8 16 19 21 0zm-21 21c19-5 8-18 0-21-8 3-19 16 0 21zm-21-21c5 19 18 8 21 0-3-8-16-19-21 0z" fill="#8ab4c0"/><rect x="43" y="85" width="64" height="16" rx="4" fill="#dcebf0" stroke="#7da6b2"/><text x="75" y="96" font-size="9" text-anchor="middle" fill="#426d7b">HP HEAT</text>',
+    dualfuel: '<rect x="24" y="14" width="102" height="100" rx="12" fill="#e8eee7" stroke="#82a18a" stroke-width="2"/><circle cx="75" cy="48" r="18" fill="#dcebf0" stroke="#7da6b2" stroke-width="2"/><path d="M75 31c-14 4-6 13 0 17 6-4 14-13 0-17z" fill="#8ab4c0"/><rect x="42" y="76" width="66" height="25" rx="4" fill="#f4e2ce" stroke="#ca9a68"/><text x="75" y="87" font-size="8" text-anchor="middle" fill="#805d3c">GAS + HP</text><text x="75" y="96" font-size="7" text-anchor="middle" fill="#805d3c">DUAL SOURCE</text>',
+    absorption: '<rect x="24" y="14" width="102" height="100" rx="12" fill="#f5eadc" stroke="#c99a68" stroke-width="2"/><path d="M58 86c-18-16 3-22 0-40 20 14 24 29 0 40z" fill="#d98741"/><path d="M82 83c-12-11 2-16 0-28 14 10 17 20 0 28z" fill="#e7b36d"/><path d="M45 99h60" stroke="#c99a68" stroke-width="3"/><text x="75" y="29" text-anchor="middle" font-size="9" fill="#805d3c">ABSORPTION</text>'
+  };
+  document.querySelectorAll('[data-system-type]').forEach(button => {
+    button.addEventListener('click', () => {
+      const type = button.dataset.systemType;
+      document.querySelectorAll('[data-system-type]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      if (typeDescription) typeDescription.innerHTML = typeText[type];
+      if (typeSvg) {
+        typeSvg.innerHTML = `<title>${type} system configuration illustration</title>${typeDrawings[type]}`;
+        typeSvg.setAttribute('aria-label', `${type} system illustration`);
+      }
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
