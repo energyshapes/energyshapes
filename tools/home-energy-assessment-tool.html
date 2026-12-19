@@ -1,20 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MN7GZJT7');</script>
+<!-- End Google Tag Manager -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f5ef">
+  <!-- Energy Shapes: self-hosted favicon and app icons -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="light">
   <meta name="supported-color-schemes" content="light">
   <meta name="description" content="Answer a few simple questions about your home to estimate heating needs, heat-pump electricity use and running costs. Optional advanced calculations and a home improvement checklist. Free and private.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://www.energyshapes.com/tools/home-energy-assessment-tool">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Home Energy Upgrade">
-  <meta property="og:title" content="Home Energy & Heat Pump Assessment Tool | Home Energy Upgrade">
+  <meta property="og:site_name" content="Energy Shapes">
+  <meta property="og:title" content="Home Energy & Heat Pump Assessment Tool | Energy Shapes">
   <meta property="og:description" content="Answer a few simple questions about your home to estimate heating needs, heat-pump electricity use and running costs. Optional advanced calculations. Runs privately in your browser.">
   <meta property="og:url" content="https://www.energyshapes.com/tools/home-energy-assessment-tool">
-  <title>Home Energy & Heat Pump Assessment Tool | Home Energy Upgrade</title>
+  <title>Home Energy & Heat Pump Assessment Tool | Energy Shapes</title>
   <style>
     :root {
       color-scheme: light only !important;
@@ -41,7 +55,7 @@
     * { box-sizing: border-box; }
     html, body { color-scheme: light only !important; }
     html { scroll-behavior: smooth; scroll-padding-top: 100px; background: var(--page); }
-    body { margin: 0; background: var(--page); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
     img, svg { max-width: 100%; }
     button, a { -webkit-tap-highlight-color: transparent; }
     :focus-visible { outline: 3px solid #d38b50; outline-offset: 3px; }
@@ -272,10 +286,6 @@
       .footer-bottom { align-items: flex-start; flex-direction: column; }
       .hero-notes { display: grid; gap: 8px; }
     }
-    @media (prefers-color-scheme: dark) {
-      :root, html, body { color-scheme: light only !important; background-color: var(--page) !important; color: var(--ink) !important; }
-      input, select, button { color-scheme: light only !important; }
-    }
     @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
     @media print {
       @page { margin: 14mm; }
@@ -289,7 +299,367 @@
       .results-two { grid-template-columns: 1fr 1fr; }
       .insight-box { background: #eef5e9 !important; print-color-adjust: exact; }
     }
-  </style>
+  
+/* New theme header and footer (matches the About page) */
+:root { --font: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; --accent: var(--green); --accent-dark: var(--green-deep); --accent-soft: var(--green-pale); --radius-sm: 13px; --radius-md: 20px; --radius: 16px; --bg-alt: var(--surface-soft); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.site-header { position: sticky; top: 0; z-index: 100; background: rgba(245,245,239,.94); backdrop-filter: saturate(180%) blur(10px); -webkit-backdrop-filter: saturate(180%) blur(10px); border-bottom: 1px solid var(--line); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 66px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 17.5px; letter-spacing: -.01em; }
+.brand svg { width: 28px; height: 28px; flex: none; }
+.brand:hover { color: var(--ink); }
+.site-nav { display: flex; align-items: center; gap: 24px; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: 14.5px; font-weight: 500; padding: 6px 0; border-bottom: 2px solid transparent; }
+.site-nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+.menu { display: none; position: relative; }
+.menu summary { list-style: none; cursor: pointer; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); }
+.menu summary::-webkit-details-marker { display: none; }
+.menu-panel { position: absolute; right: 0; top: 52px; min-width: 220px; display: grid; gap: 2px; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow); z-index: 60; }
+.menu-panel a { padding: 10px 12px; border-radius: var(--radius-sm); text-decoration: none; color: var(--ink); font-size: 15px; }
+.menu-panel a:hover { background: var(--accent-soft); }
+.site-footer { border-top: 1px solid var(--line); background: var(--bg-alt); padding: 34px 0; }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.footer-inner p { margin: 0; font-size: 14px; color: var(--muted); }
+.footer-nav { display: flex; flex-wrap: wrap; gap: 22px; }
+.footer-nav a { font-size: 14px; color: var(--muted); text-decoration: none; }
+.footer-nav a:hover { color: var(--ink); text-decoration: underline; }
+@media (max-width: 780px) {
+  .site-nav { display: none; }
+  .menu { display: block; }
+}
+
+
+/* =========================================================
+   ENERGY SHAPES — HOMEPAGE THEME ALIGNMENT
+   Palette and surface language match the new homepage.
+   Calculator markup, IDs, and calculation logic are unchanged.
+   ========================================================= */
+:root {
+  color-scheme: light only;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #f6f8fb;
+  --ink: #0f1b2d;
+  --ink-soft: #33415c;
+  --muted: #5b6b82;
+  --line: #e3e8ef;
+  --line-soft: #eef2f7;
+  --green: #1f7a5c;
+  --green-deep: #186349;
+  --green-bright: #b8e2cf;
+  --green-pale: #e8f4ef;
+  --orange: #e7a76d;
+  --orange-pale: #fbefe3;
+  --red-pale: #fbeceb;
+  --accent: #1f7a5c;
+  --accent-dark: #186349;
+  --accent-soft: #e8f4ef;
+  --bg: #ffffff;
+  --bg-alt: #f6f8fb;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shadow: 0 1px 2px rgba(15,27,45,.04), 0 12px 32px rgba(15,27,45,.07);
+  --shadow-small: 0 1px 2px rgba(15,27,45,.035), 0 7px 22px rgba(15,27,45,.055);
+  --radius-lg: 26px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --radius: 16px;
+  --wrap: 1120px;
+  --max: 1200px;
+}
+
+html, body { background: var(--page); color: var(--ink); }
+body { font-family: var(--font); }
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* Shared header */
+.site-header {
+  background: rgba(255,255,255,.94);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(15,27,45,.015);
+}
+.header-inner { min-height: 66px; }
+.brand { color: var(--ink); }
+.brand svg { width: 30px; height: 30px; }
+.site-nav { gap: 24px; }
+.site-nav a { color: var(--muted); font-size: 14.5px; font-weight: 600; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+.menu summary { color: var(--ink); border-color: var(--line); background: #fff; }
+.menu summary:hover { background: var(--bg-alt); }
+.menu-panel { border-color: var(--line); background: #fff; box-shadow: var(--shadow); }
+.menu-panel a { color: var(--ink-soft); }
+.menu-panel a:hover { color: var(--ink); background: var(--accent-soft); }
+
+/* Hero — same white / soft blue-gray gradient as the homepage */
+.hero {
+  padding: 76px 0 48px;
+  background:
+    radial-gradient(900px 420px at 82% -8%, rgba(31,122,92,.12), transparent 60%),
+    linear-gradient(180deg, #f6f8fb 0%, #ffffff 100%);
+}
+.hero-grid { gap: 42px; }
+.hero-kicker, .eyebrow { color: var(--accent-dark); }
+.kicker-dot { background: var(--orange); box-shadow: 0 0 0 5px rgba(231,167,109,.16); }
+h1 { color: var(--ink); }
+h1 em { color: var(--accent); }
+.hero-lede { color: var(--muted); }
+.hero-card {
+  color: #fff;
+  background: var(--ink);
+  border: 1px solid rgba(15,27,45,.08);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+.hero-card:after {
+  border-color: rgba(184,226,207,.23);
+  box-shadow: 0 0 0 24px rgba(184,226,207,.045), 0 0 0 50px rgba(184,226,207,.025);
+}
+.hero-card-label { color: #b8e2cf; }
+.hero-card h2 { color: #fff; }
+.hero-card p { color: rgba(255,255,255,.74); }
+.hero-mini { background: rgba(255,255,255,.075); border-color: rgba(255,255,255,.13); }
+.hero-mini strong { color: #fff; }
+.hero-mini span { color: rgba(255,255,255,.68); }
+.hero-notes { color: var(--muted); }
+.hero-notes svg { color: var(--accent); }
+
+/* Primary and secondary actions */
+.header-cta, .button-primary {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.header-cta:hover, .button-primary:hover { color: #fff; background: var(--accent-dark); border-color: var(--accent-dark); }
+.button-secondary, .button-quiet {
+  color: var(--accent-dark);
+  background: #fff;
+  border-color: var(--line);
+}
+.button-secondary:hover, .button-quiet:hover { color: var(--accent-dark); background: var(--accent-soft); border-color: #c9e1d6; }
+
+/* Privacy note and section shortcuts */
+.privacy-strip {
+  border-color: #d7e8df;
+  background: var(--accent-soft);
+  color: #355d4c;
+}
+.privacy-strip svg { color: var(--accent); }
+.quick-nav a {
+  color: var(--muted);
+  background: #fff;
+  border-color: var(--line);
+}
+.quick-nav a:hover { color: var(--accent-dark); background: var(--accent-soft); border-color: #b9d8ca; }
+
+/* Assessment cards and form controls */
+.section-card, .mode-card, .results-section, .content-card {
+  border-color: var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-small);
+}
+.section-card { border-radius: 18px; }
+.section-head h2, .mode-card h2 { color: var(--ink); }
+.section-head p, .mode-card p { color: var(--muted); }
+.step-number { background: var(--accent); border-radius: 10px; }
+.step-subtitle { color: var(--accent-dark); }
+.field label, .field .field-label { color: var(--ink-soft); }
+.field label small, .field .field-label small, .field-hint, .definition-line { color: var(--muted); }
+input[type="number"], input[type="text"], select {
+  color: var(--ink);
+  background: #fff;
+  border-color: #d7e0e9;
+  border-radius: 11px;
+}
+input:focus, select:focus {
+  border-color: #79b49a;
+  box-shadow: 0 0 0 3px rgba(31,122,92,.12);
+}
+input:disabled, select:disabled { color: #8793a2; background: #f1f4f7; }
+.unit-chip { color: var(--muted); background: var(--bg-alt); border-color: #d7e0e9; }
+.choice span { color: var(--muted); background: #fff; border-color: var(--line); }
+.choice input:checked + span { color: var(--accent-dark); background: var(--accent-soft); border-color: #9bcab3; }
+.choice input:focus-visible + span { outline: 3px solid rgba(31,122,92,.22); }
+.sub-panel, .check-item, .optional-checklist, .formula {
+  background: #fbfcfe;
+  border-color: var(--line);
+}
+.sub-panel h3, .check-item strong { color: var(--ink); }
+.check-item span { color: var(--muted); }
+.check-item select { background: #fff; border-color: #d7e0e9; }
+.divider { background: var(--line); }
+.info-note, .disclaimer-box {
+  border-color: #efd9c4;
+  background: #fff8f1;
+  color: #74563a;
+}
+.beginner-tip, .plain-results-note {
+  border-color: #d7e8df;
+  background: var(--accent-soft);
+  color: #355d4c;
+}
+.beginner-tip strong, .plain-results-note strong { color: var(--accent-dark); }
+.optional-checklist summary { color: var(--accent-dark); }
+.mode-switch { background: var(--bg-alt); border-color: var(--line); }
+.mode-switch button { color: var(--muted); }
+.mode-switch button[aria-pressed="true"] { color: #fff; background: var(--accent); box-shadow: 0 3px 9px rgba(31,122,92,.16); }
+.mode-card:focus-within { border-color: #a8cdb9; }
+
+/* Live results summary */
+.result-sidebar {
+  color: #fff;
+  background: var(--ink);
+  border: 1px solid rgba(15,27,45,.08);
+  box-shadow: var(--shadow);
+}
+.result-sidebar .eyebrow { color: #b8e2cf; }
+.result-sidebar h2 { color: #fff; }
+.result-sidebar > p { color: rgba(255,255,255,.7); }
+.side-metric { border-top-color: rgba(255,255,255,.14); }
+.side-metric span { color: rgba(255,255,255,.72); }
+.side-metric strong { color: #fff; }
+.sidebar-actions button { border-color: rgba(255,255,255,.25); color: #fff; background: rgba(255,255,255,.08); }
+.sidebar-actions button.primary { color: #fff; background: var(--accent); border-color: var(--accent); }
+.sidebar-actions button.primary:hover { background: var(--accent-dark); }
+.sidebar-actions button:hover { filter: brightness(1.08); }
+
+.results-section { border-radius: 22px; }
+.results-section h2 { color: var(--ink); }
+.results-intro { color: var(--muted); }
+.metric-card, .result-box, .recommendation-list li {
+  background: #fbfcfe;
+  border-color: var(--line);
+}
+.metric-card .metric-label { color: var(--muted); }
+.metric-card strong, .recommendation-list strong { color: var(--accent-dark); }
+.metric-card small, .result-row span, .recommendation-list span { color: var(--muted); }
+.result-box h3 { color: var(--ink); }
+.result-row { border-top-color: var(--line-soft); }
+.bar-track { background: #eaf0f4; }
+.bar-fill { background: var(--accent); }
+.bar-fill.alt { background: var(--orange); }
+.insight-box { background: var(--accent-soft); }
+.insight-box h3 { color: var(--accent-dark); }
+.insight-box p { color: #405f50; }
+
+/* Methodology, FAQs, related resources and footer */
+.content-card { border-radius: 20px; }
+.content-card h2, .content-card h3 { color: var(--ink); }
+.content-card p, .content-card li { color: var(--muted); }
+.formula code { color: var(--ink-soft); }
+.faq-list details { border-top-color: var(--line); }
+.faq-list summary { color: var(--ink); }
+.faq-list details p { color: var(--muted); }
+.related-links a { color: var(--accent-dark); background: #fff; border-color: var(--line); }
+.related-links a:hover { background: var(--accent-soft); border-color: #b9d8ca; }
+.site-footer {
+  padding: 38px 0 24px;
+  color: var(--ink);
+  background: var(--bg-alt);
+  border-top: 1px solid var(--line);
+}
+.footer-top { border-bottom: 1px solid var(--line); }
+.footer-brand p { color: var(--muted); }
+.footer-col h3 { color: var(--ink); }
+.footer-col a { color: var(--muted); }
+.footer-col a:hover { color: var(--accent-dark); }
+.footer-bottom { color: var(--muted); border-top-color: var(--line); }
+.footer-bottom-links a { color: var(--muted); }
+.footer-bottom-links a:hover { color: var(--accent-dark); }
+
+/* Responsive refinements in the homepage's spacing language */
+@media (max-width: 980px) {
+  .hero-grid { gap: 28px; }
+  .tool-layout { grid-template-columns: minmax(0,1fr) 300px; }
+}
+@media (max-width: 780px) {
+  .site-header { background: rgba(255,255,255,.97); }
+  .site-nav { background: #fff; }
+  .hero { padding: 54px 0 32px; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-card { max-width: 620px; }
+  .tool-layout { grid-template-columns: 1fr; }
+  .result-sidebar { grid-row: 1; }
+  .section-card { padding: 21px; }
+  .results-section { padding: 24px; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  .container { width: min(100% - 30px, var(--max)); }
+  .hero { padding: 42px 0 26px; }
+  .hero-card { padding: 22px; }
+  .hero-card-grid { gap: 8px; }
+  .hero-mini { padding: 11px; }
+  .privacy-strip { align-items: flex-start; font-size: 11px; }
+  .quick-nav { gap: 7px; }
+  .quick-nav a { font-size: 11px; padding: 7px 10px; }
+  .section-card { padding: 17px; }
+  .results-section { padding: 18px; }
+  .metric-card { padding: 12px; }
+  .metric-card .metric-label { min-height: 42px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 22px 14px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-bottom { align-items: flex-start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+
+
+/* Homepage-matched closing CTA band */
+.cta-band {
+  padding: 64px 24px;
+  background: var(--ink);
+  color: #fff;
+}
+.cta-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+.cta-band h2 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  font-weight: 720;
+}
+.cta-band p {
+  margin: 0 0 26px;
+  color: #c7d2e0;
+  font-size: 17px;
+  line-height: 1.65;
+}
+.cta-band .cta-button {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: background .2s ease, transform .2s ease, border-color .2s ease;
+}
+.cta-band .cta-button:hover {
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+  color: #fff;
+  transform: translateY(-1px);
+}
+@media (max-width: 780px) {
+  .cta-band { padding: 52px 20px; }
+  .cta-band p { font-size: 15px; }
+}
+
+</style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -304,6 +674,10 @@
   </script>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MN7GZJT7"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
   <!-- EnergyShapes shared inline SVG icon set; embedded locally, no icon font or external library. -->
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
     <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 21v-7h6v7" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
@@ -327,26 +701,37 @@
     <symbol id="i-sun-small" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
   </svg>
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Home Energy Upgrade home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg>
-        </span>
-        <span class="brand-name"><strong>Home Energy Upgrade</strong><span>Smarter homes, made clearer</span></span>
-      </a>
-      <nav class="desktop-nav" id="primary-nav" aria-label="Main navigation">
-        <a href="/#topics">Explore topics</a>
-        <a href="/#guides">Cost guides</a>
-        <a href="/tools/home-energy-assessment-tool" aria-current="page">Calculators</a>
-        <a href="/guides/heat-pump-vs-gas-furnace">Compare systems</a>
-        <a href="/about">Our approach</a>
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" role="img" aria-label="Energy Shapes">
+        <path d="M16 2 4 9v14l12 7 12-7V9L16 2Z" fill="#e8f4ef" stroke="#1f7a5c" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M16 9.5 10 13v6l6 3.5 6-3.5v-6l-6-3.5Z" fill="#1f7a5c" opacity=".9"/>
+      </svg>
+      <span>Energy Shapes</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/guides/home-energy-assessment">Home assessment</a>
+      <a href="/guides/heat-pump-vs-gas-furnace">Heat pumps</a>
+      <a href="/guides/attic-insulation-types-cost">Insulation</a>
+      <a href="/tools/home-energy-assessment-tool">Assessment tool</a>
+    </nav>
+
+    <details class="menu">
+      <summary aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </summary>
+      <nav class="menu-panel" aria-label="Mobile">
+        <a href="/guides/home-energy-assessment">Home assessment</a>
+        <a href="/guides/heat-pump-vs-gas-furnace">Heat pumps</a>
+        <a href="/guides/attic-insulation-types-cost">Insulation</a>
+        <a href="/tools/home-energy-assessment-tool">Assessment tool</a>
       </nav>
-      <a class="header-cta" href="#calculator">Start assessment <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-nav" aria-expanded="false">
-        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use id="menu-icon" href="#i-menu"/></svg>
-      </button>
-    </div>
-  </header>
+    </details>
+  </div>
+</header>
 
   <main id="main">
     <section class="hero">
@@ -382,7 +767,7 @@
     <div class="container">
       <div class="privacy-strip" role="note">
         <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>
-        <span><strong>Private by design:</strong> calculations run in this HTML file in your browser. No account, server, API, external script, remote font or online calculator is required. Your entries are not uploaded or saved by this tool.</span>
+        <span><strong>Runs in your browser:</strong> the assessment calculations happen on this page. You do not need an account or an online calculator service to use the tool.</span>
       </div>
       <nav class="quick-nav" aria-label="Assessment sections">
         <a href="#home-details">1. Your home</a>
@@ -740,7 +1125,7 @@
       </div>
 
       <section class="results-section" id="full-results" aria-live="polite">
-        <div class="print-only"><p><strong>Home Energy Upgrade</strong> · Home Energy & Heat Pump Assessment</p><p id="printDate"></p></div>
+        <div class="print-only"><p><strong>Energy Shapes</strong> · Home Energy & Heat Pump Assessment</p><p id="printDate"></p></div>
         <div class="eyebrow">Your assessment summary</div>
         <h2>What the numbers suggest</h2>
         <p class="results-intro" id="resultsIntro">Complete or adjust the fields above to see your home's heating estimate, heat-pump power, electricity use and cost comparison.</p>
@@ -841,7 +1226,7 @@
             <details><summary>What is the difference between kW and kWh?</summary><p>kW is a rate of power at a moment; kWh is energy used over time. A 3 kW electrical load running for 4 hours uses 12 kWh. A heat pump's thermal output in kW is not its electrical input in kW.</p></details>
             <details><summary>Can this tool size a heat pump for my home?</summary><p>No. It provides a broad whole-home screening estimate to help you understand the inputs and ask better questions. Final sizing requires a proper room-by-room heat-loss assessment and manufacturer performance data at the relevant outdoor and delivery temperatures.</p></details>
             <details><summary>Will the calculator use my local electricity price?</summary><p>No. Enter the variable price shown on your current bill. The country selector only changes starting units and currency; it does not retrieve live prices or apply a regional average.</p></details>
-            <details><summary>Does the calculator send or save my information?</summary><p>No. The calculations are performed by JavaScript inside this HTML file. The tool has no API, external JavaScript, remote fonts, login, analytics tag or server-side calculation. Your browser may still retain its own downloaded-file or print history according to its normal settings.</p></details>
+            <details><summary>Does the assessment tool upload or save the values I enter?</summary><p>The calculator uses the values you enter to produce estimates in this page; its calculation code does not submit them to a calculation API or save them in browser storage. The website also loads its existing site analytics tag for page measurement. See the Privacy and Cookie Policy pages for information about site analytics and cookies.</p></details>
           </div>
           <h3>Reference material for further checking</h3>
           <p>These independent resources informed the feature review and explain more formal assessment methods. They are optional reading links; the calculator does not load them or depend on them.</p>
@@ -857,20 +1242,35 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+
+
+  <!-- Homepage-matched closing guide CTA -->
+  <section class="cta-band" aria-labelledby="cta-title">
     <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a class="brand" href="/" aria-label="Home Energy Upgrade home"><span class="brand-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg></span><span class="brand-name"><strong>Home Energy Upgrade</strong><span>Smarter homes, made clearer</span></span></a>
-          <p>Practical guides and independent planning tools for homeowners researching heating, cooling, insulation and home energy improvements.</p>
-        </div>
-        <div class="footer-col"><h3>Explore</h3><a href="/#topics">Home upgrade topics</a><a href="/#guides">Cost guides</a><a href="/tools/home-energy-assessment-tool">Calculators</a></div>
-        <div class="footer-col"><h3>Learn</h3><a href="/guides/home-energy-assessment">Home energy assessment</a><a href="/guides/heat-pump-running-cost">Heat-pump running costs</a><a href="/guides/heat-pump-installation-cost">Installation costs</a></div>
-        <div class="footer-col"><h3>Information</h3><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy policy</a><a href="/cookie-policy">Cookie Policy</a><a href="/disclaimer">Disclaimer</a></div>
+      <div class="cta-inner">
+        <h2 id="cta-title">Not sure where to begin?</h2>
+        <p>Read the home energy assessment guide first. It explains what to look for before you compare options.</p>
+        <a class="cta-button" href="/guides/home-energy-assessment">Read the assessment guide</a>
       </div>
-      <div class="footer-bottom"><span>© <span id="year"></span> Home Energy Upgrade. All rights reserved.</span><div class="footer-bottom-links"><a href="/privacy">Privacy</a><a href="/cookie-policy">Cookie Policy</a><a href="/disclaimer">Disclaimer</a><a href="#main">Back to top ↑</a></div></div>
     </div>
-  </footer>
+  </section>
+
+  <footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 Energy Shapes. Plain-language guides to energy decisions.</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/guides/home-energy-assessment">Home assessment</a>
+      <a href="/guides/heat-pump-vs-gas-furnace">Heat pumps</a>
+      <a href="/guides/attic-insulation-types-cost">Insulation</a>
+      <a href="/tools/home-energy-assessment-tool">Assessment tool</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/disclaimer">Disclaimer</a>
+      <a href="/cookie-policy">Cookie policy</a>
+    </nav>
+  </div>
+</footer>
 
   <script>
   (() => {
@@ -1229,7 +1629,6 @@
       calculate();
     }
     function initialise() {
-      $('year').textContent = new Date().getFullYear();
       lastAreaMetric = false; lastTempMetric = false;
       updateUnitLabels(false);
       setFuelUnitOptions('billFuel','billUnit','billUnitKwh',null);
@@ -1254,15 +1653,6 @@
       $('jumpResults').addEventListener('click', () => $('full-results').scrollIntoView({behavior:'smooth',block:'start'}));
       $('printReport').addEventListener('click', () => { calculate(); window.print(); });
       $('exportCsv').addEventListener('click', exportCsv);
-      $('menu-toggle').addEventListener('click', () => {
-        const nav = $('primary-nav');
-        const open = $('menu-toggle').getAttribute('aria-expanded') !== 'true';
-        nav.classList.toggle('open', open);
-        $('menu-toggle').setAttribute('aria-expanded', String(open));
-        $('menu-toggle').setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-        $('menu-icon').setAttribute('href', open ? '#i-close' : '#i-menu');
-      });
-      $('primary-nav').querySelectorAll('a').forEach(a => a.addEventListener('click', () => { $('primary-nav').classList.remove('open'); $('menu-toggle').setAttribute('aria-expanded','false'); }));
       document.querySelectorAll('#calculator input, #calculator select').forEach(el => {
         if (el.id === 'region' || el.id === 'currency' || el.id === 'billFuel' || el.id === 'billUnit' || el.id === 'fuelType' || el.id === 'fuelUnit' || el.id === 'currentSystem' || el.id === 'heatOutputMode' || ['insulation','airtightness','windows','climate'].includes(el.id)) return;
         el.addEventListener('input', calculate);
