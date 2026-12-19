@@ -46,9 +46,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "url": "https://www.energyshapes.com/",
       "description": "Plain-language guides to energy decisions for homes and buildings.",
       "inLanguage": "en",
-      "publisher": {
-        "@id": "https://www.energyshapes.com/#organization"
-      }
+      "publisher": { "@id": "https://www.energyshapes.com/#organization" }
     },
     {
       "@type": "WebPage",
@@ -57,12 +55,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "Energy Upgrade Prioritization: What to Do First at Home",
       "description": "Not sure which home energy upgrade to do first? Compare insulation, air sealing, heat pumps and water heaters by impact, cost and sequence before getting quotes",
       "inLanguage": "en",
-      "isPartOf": {
-        "@id": "https://www.energyshapes.com/#website"
-      },
-      "about": {
-        "@id": "https://www.energyshapes.com/#organization"
-      }
+      "isPartOf": { "@id": "https://www.energyshapes.com/#website" },
+      "about": { "@id": "https://www.energyshapes.com/#organization" }
     },
     {
       "@type": "FAQPage",
@@ -70,34 +64,34 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Do I need a full energy model?",
+          "name": "Where should I start?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Usually not. A reliable baseline, a list of options, and a simple scoring method will get most buildings to a defensible plan."
+            "text": "Begin by understanding the home's current condition: its heating and cooling equipment, insulation, and air leakage. A home energy assessment can help identify the most relevant steps before you request quotes."
           }
         },
         {
           "@type": "Question",
-          "name": "Should I always do the cheap things first?",
+          "name": "Are the figures exact?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Usually yes — unless a quick fix would conflict with a larger measure planned soon. That is the one case where waiting pays."
+            "text": "No. Costs depend on location, labour, equipment, property conditions, and project scope. Savings depend on climate, energy rates, system design, and use. Treat calculator results as planning estimates."
           }
         },
         {
           "@type": "Question",
-          "name": "How often should the plan change?",
+          "name": "Can I use these guides outside the United States?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "At least once a year, and after any big trigger: equipment failure, a price change, a renovation, or a completed phase."
+            "text": "Many principles apply internationally, but prices, climate, building codes, incentives, and equipment standards differ. Check local rules for your country or region."
           }
         },
         {
           "@type": "Question",
-          "name": "Is this only for homeowners?",
+          "name": "Does this site replace advice from an installer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. The same logic applies to offices, schools, and industrial sites — the scale changes, the sequence does not."
+            "text": "No. The guides are educational. They do not replace an on-site assessment or advice from qualified local professionals."
           }
         }
       ]
@@ -534,6 +528,11 @@ a{color:inherit}
   .card,.card-link,.steps li,.faq details{border:1px solid #ccc;box-shadow:none}
   a{color:#000;text-decoration:underline}
 }
+.grid-4{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.hero h1{font-size:clamp(24px,2.8vw,32px);line-height:1.25;letter-spacing:-.01em}
+.hero-inner{max-width:none !important;width:100%}
+.hero .lede{text-align:justify !important;text-justify:inter-word;max-width:none !important;width:100%;margin-left:0;margin-right:0}
+@media (max-width:780px){.hero .lede{text-align:justify !important;hyphens:auto;-webkit-hyphens:auto}}
 </style>
 </head>
 <body>
@@ -585,14 +584,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="wrap">
       <div class="hero-inner">
         <p class="eyebrow">Energy upgrade prioritization</p>
-        <h1>Plan your upgrades in the right order.</h1>
+        <h1>Energy Upgrade Prioritization: What to Do First at Home</h1>
         <p class="lede">
-          Most energy advice lists what you could do. We help you decide what to
-          do first — so each upgrade makes the next one cheaper and more effective.
+          Not sure which upgrade to make first? Start with the guide that matches your next decision: heat pumps, heating and cooling, insulation, or water heating. Each guide explains the factors behind costs and comparisons, and the calculator lets you test possible savings before you request quotes.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/guides/home-energy-assessment">Start with an assessment</a>
-          <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
+          <a class="btn btn-primary" href="/guides/home-energy-assessment">Start with the assessment guide</a>
+          <a class="btn btn-ghost" href="#topics">Browse guides by topic</a>
         </div>
       </div>
     </div>
@@ -607,11 +605,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </span>
       <span>
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8.5 15 16 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Evidence-based
+        Assumptions shown
       </span>
       <span>
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 6.5v4l2.6 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        No sales pitch
+        Planning estimates, not quotes
       </span>
       <span>
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 3v14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -620,124 +618,122 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 
-  <!-- ================= WHY ORDER MATTERS ================= -->
+  <!-- ================= WHY THE ORDER MATTERS ================= -->
   <section class="section">
     <div class="wrap">
       <h2>Why the order matters</h2>
       <p class="section-lede">
-        Buildings are systems. A measure that looks good on its own can become
-        expensive or pointless if it is installed before the load it serves has
-        been reduced.
+        Upgrades interact. A change to one part of a home can change what the next part needs.
       </p>
 
       <div class="grid grid-3">
 
         <article class="card">
-          <div class="card-icon">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 14 8 6l4 5 5-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>Reduce load first</h3>
-          <p>Sealing and insulation shrink the job your heating and cooling system has to do. Then you can size equipment correctly.</p>
+          <h3>Reduce the load first</h3>
+          <p>Insulation and air sealing can change how much heating and cooling a home needs, which can affect the size of new equipment.</p>
         </article>
 
         <article class="card">
-          <div class="card-icon">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 2 4 11h5l-1 7 7-9h-5l1-7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>Quick wins build momentum</h3>
-          <p>Controls, scheduling, and small fixes cost little, pay back fast, and fund the bigger work.</p>
+          <h3>Start with low-cost measures</h3>
+          <p>Small measures such as weatherstripping and thermostat settings often cost little, which can make them a practical place to start.</p>
         </article>
 
         <article class="card">
-          <div class="card-icon">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 10h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Avoid lock-in</h3>
-          <p>Replacing equipment too early can close off cheaper options later. Sequence decisions with the future in mind.</p>
+          <h3>Diagnose before you buy</h3>
+          <p>Testing or a careful evaluation of air leakage, insulation, and system condition can help show which upgrade comes first.</p>
         </article>
 
       </div>
     </div>
   </section>
 
-  <!-- ================= HOW IT WORKS ================= -->
-  <section class="section section-alt" id="how-it-works">
+  <!-- ================= WHERE TO START ================= -->
+  <section class="section section-alt" id="start">
     <div class="wrap">
-      <h2>How it works</h2>
+      <h2>Where to start</h2>
       <p class="section-lede">
-        Four steps, no modelling software required.
-      </p>
-
-      <ol class="steps">
-        <li>
-          <h3>Get a baseline</h3>
-          <p>Twelve months of bills, equipment ages, and the problems you already notice.</p>
-        </li>
-        <li>
-          <h3>List your options</h3>
-          <p>Everything on the table — from thermostat settings to insulation to new equipment.</p>
-        </li>
-        <li>
-          <h3>Compare and rank</h3>
-          <p>Cost, savings, comfort, risk, and whether one measure unlocks another.</p>
-        </li>
-        <li>
-          <h3>Phase and verify</h3>
-          <p>Do a little, measure the result, then adjust the plan before the next phase.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ================= START HERE ================= -->
-  <section class="section">
-    <div class="wrap">
-      <h2>Start here</h2>
-      <p class="section-lede">
-        Three guides that cover the first decisions most people face.
+        If you are not sure what your home needs, begin with an assessment. Then use the calculator
+        to explore possible costs and savings.
       </p>
 
       <div class="grid grid-3">
 
         <a class="card-link" href="/guides/home-energy-assessment">
           <h3>Home energy assessment</h3>
-          <p>What a good assessment should tell you — and what it should not.</p>
-          <span class="more">
-            Read the guide
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
+          <p>What a useful assessment covers and how to prepare for one.</p>
+          <span class="more">Read the guide</span>
         </a>
 
-        <a class="card-link" href="/guides/attic-insulation-types-cost">
-          <h3>Attic insulation</h3>
-          <p>Types, costs, and when it is the right first move.</p>
-          <span class="more">
-            Read the guide
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </a>
-
-        <a class="card-link" href="/guides/heat-pump-installation-cost">
-          <h3>Heat pump installation cost</h3>
-          <p>What drives the price, by system type and home size.</p>
-          <span class="more">
-            Read the guide
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
+        <a class="card-link" href="/tools/home-energy-assessment-tool">
+          <h3>Home energy assessment tool</h3>
+          <p>A free calculator for exploring possible energy costs and savings, with assumptions you can change.</p>
+          <span class="more">Open the tool</span>
         </a>
 
       </div>
     </div>
   </section>
 
-  <!-- ================= CTA BAND ================= -->
-  <section class="cta-band" aria-labelledby="cta-title">
+  <!-- ================= TOPICS ================= -->
+  <section class="section" id="topics">
     <div class="wrap">
-      <div class="cta-inner">
-        <h2 id="cta-title">Not sure where to begin?</h2>
-        <p>Begin with the assessment. Everything else follows from a reliable baseline.</p>
-        <a class="btn btn-primary" href="/guides/home-energy-assessment">Read the assessment guide</a>
+      <h2>Browse guides by topic</h2>
+      <p class="section-lede">
+        Each area links to guides that explain the decisions, costs, and comparisons in more detail.
+      </p>
+
+      <div class="grid grid-4">
+
+        <article class="card">
+          <h3>Heat pumps</h3>
+          <p>Compare heat pumps with gas furnaces, and review installation and running costs.</p>
+          <ul>
+            <li><a href="/guides/heat-pump-vs-gas-furnace">Compare heat pumps and gas furnaces</a></li>
+            <li><a href="/guides/heat-pump-installation-cost">Heat pump installation costs</a></li>
+            <li><a href="/guides/heat-pump-running-cost">Heat pump running costs</a></li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Heating and cooling</h3>
+          <p>Look at central air conditioner replacement and the trade-offs between ducted and ductless systems.</p>
+          <ul>
+            <li><a href="/guides/central-air-conditioner-replacement">Central air conditioner replacement</a></li>
+            <li><a href="/guides/ducted-vs-ductless-hvac">Ducted and ductless systems</a></li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Insulation</h3>
+          <p>Compare attic insulation types and cost factors, and review fiberglass and cellulose.</p>
+          <ul>
+            <li><a href="/guides/attic-insulation-types-cost">Attic insulation types and costs</a></li>
+            <li><a href="/guides/fiberglass-vs-cellulose-insulation">Fiberglass and cellulose insulation</a></li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Water heating</h3>
+          <p>Compare heat pump water heaters with conventional models, and review the factors to consider.</p>
+          <ul>
+            <li><a href="/guides/heat-pump-water-heater">Heat pump water heaters</a></li>
+            <li><a href="/guides/heat-pump-vs-conventional-water-heater">Heat pump and conventional water heaters</a></li>
+          </ul>
+        </article>
+
       </div>
+    </div>
+  </section>
+
+  <!-- ================= READING THE FIGURES ================= -->
+  <section class="section section-alt">
+    <div class="wrap narrow">
+      <h2>How to read the figures</h2>
+      <p>
+        Costs and savings on this site are planning estimates. They depend on location, labour,
+        equipment, the condition of the home, and how it is used. Check local rules and incentives,
+        and compare written quotes from qualified professionals before you decide.
+      </p>
     </div>
   </section>
 
@@ -749,25 +745,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="faq">
 
         <details>
-          <summary>Do I need a full energy model?</summary>
-          <p>Usually not. A reliable baseline, a list of options, and a simple scoring method will get most buildings to a defensible plan.</p>
+          <summary>Where should I start?</summary>
+          <p>Begin by understanding the home's current condition: its heating and cooling equipment, insulation, and air leakage. A home energy assessment can help identify the most relevant steps before you request quotes.</p>
         </details>
 
         <details>
-          <summary>Should I always do the cheap things first?</summary>
-          <p>Usually yes — unless a quick fix would conflict with a larger measure planned soon. That is the one case where waiting pays.</p>
+          <summary>Are the figures exact?</summary>
+          <p>No. Costs depend on location, labour, equipment, property conditions, and project scope. Savings depend on climate, energy rates, system design, and use. Treat calculator results as planning estimates.</p>
         </details>
 
         <details>
-          <summary>How often should the plan change?</summary>
-          <p>At least once a year, and after any big trigger: equipment failure, a price change, a renovation, or a completed phase.</p>
+          <summary>Can I use these guides outside the United States?</summary>
+          <p>Many principles apply internationally, but prices, climate, building codes, incentives, and equipment standards differ. Check local rules for your country or region.</p>
         </details>
 
         <details>
-          <summary>Is this only for homeowners?</summary>
-          <p>No. The same logic applies to offices, schools, and industrial sites — the scale changes, the sequence does not.</p>
+          <summary>Does this site replace advice from an installer?</summary>
+          <p>No. The guides are educational. They do not replace an on-site assessment or advice from qualified local professionals.</p>
         </details>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA BAND ================= -->
+  <section class="cta-band" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta-inner">
+        <h2 id="cta-title">Not sure where to begin?</h2>
+        <p>Read the home energy assessment guide first. It explains what to look for before you compare options.</p>
+        <a class="btn btn-primary" href="/guides/home-energy-assessment">Read the assessment guide</a>
       </div>
     </div>
   </section>
