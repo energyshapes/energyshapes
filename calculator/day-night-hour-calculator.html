@@ -343,20 +343,20 @@
   <!-- ===== Location panel ===== -->
   <div class="loc-panel hidden" id="locPanel">
     <div class="loc-tabs">
-      <button class="loc-tab active" data-locmode="auto" type="button">📍 My Location</button>
-      <button class="loc-tab" data-locmode="country" type="button">🌍 Country &amp; City</button>
+      <button class="loc-tab" data-locmode="auto" type="button">📍 My Location</button>
+      <button class="loc-tab active" data-locmode="country" type="button">🌍 Country &amp; City</button>
       <button class="loc-tab" data-locmode="manual" type="button">✏️ Coordinates</button>
     </div>
 
     <!-- Auto -->
-    <div class="loc-pane" id="paneAuto">
+    <div class="loc-pane hidden" id="paneAuto">
       <p class="loc-help">Allow your browser to share your location. It is used only on your device — nothing is sent to any server.</p>
       <button class="btn btn-primary" id="geoBtn" type="button">Allow Location</button>
       <div class="loc-msg" id="geoMsg"></div>
     </div>
 
     <!-- Country & city -->
-    <div class="loc-pane hidden" id="paneCountry">
+    <div class="loc-pane" id="paneCountry">
       <div class="loc-grid">
         <div class="loc-field">
           <label for="countrySearch">Country</label>
@@ -465,7 +465,7 @@
     calMonth: new Date().getMonth(),
     calYear: new Date().getFullYear(),
     locPanelOpen: false,
-    locTab: 'auto',
+    locTab: 'country',
     countriesLoaded: false,
     countriesList: [],
     citiesCache: {},
